@@ -154,9 +154,11 @@ def note(W, H, extra, p=None):
     else:
         m1 = "字取马善政毛笔楷（OFL），摹毛体笔意；为摹写示意，非手迹影印。"
     m2 = "润泽说 道可道之毛诗证境 · " + extra
-    return (f'<text x="{W-58}" y="{H-44}" font-size="14.5" text-anchor="end" fill="{GREY}" '
+    fsz = min(14.5, (W - 100) / max(28, len(m1)) * 0.92)
+    fsz2 = min(12.5, (W - 100) / max(24, len(m2)) * 0.92)
+    return (f'<text x="{W-58}" y="{H-44}" font-size="{fsz:.1f}" text-anchor="end" fill="{GREY}" '
             f'font-family="Songti SC,Noto Serif CJK SC,serif">{esc(m1)}</text>'
-            f'<text x="{W-58}" y="{H-24}" font-size="12.5" text-anchor="end" fill="{GREY}" '
+            f'<text x="{W-58}" y="{H-24}" font-size="{fsz2:.1f}" text-anchor="end" fill="{GREY}" '
             f'font-family="Songti SC,Noto Serif CJK SC,serif">{esc(m2)}</text>')
 
 
@@ -456,6 +458,10 @@ POEMS = [
          lines=["大雨落幽燕", "白浪滔天", "秦皇岛外打鱼船", "一片汪洋都不见",
                 "知向谁边", "往事越千年", "魏武挥鞭", "东临碣石有遗篇",
                 "萧瑟秋风今又是", "换了人间"]),
+    dict(slug="shaoshan", style="ce", title="七律", sub="到韶山", year="一九五九年六月",
+         size=32, per=7, seed=1959, fz="msz", sfz="zhi",
+         lines=["别梦依稀咒逝川", "故园三十二年前", "红旗卷起农奴戟", "黑手高悬霸主鞭",
+                "为有牺牲多壮志", "敢教日月换新天", "喜看稻菽千重浪", "遍地英雄下夕烟"]),
 ]
 
 
