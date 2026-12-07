@@ -29,6 +29,12 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 .box p:last-child{margin-bottom:0}
 .end{font-size:12px;color:var(--ink2);letter-spacing:.08em;margin-top:40px;text-indent:0}
 @media(max-width:640px){.poem div{font-size:18px}p{font-size:16px}}
+
+.line{text-indent:0;margin:0 0 16px;line-height:2.05}
+.line .s{font-weight:600;color:var(--ink);letter-spacing:.06em}
+.line .s::after{content:"　"}
+.pair{text-indent:0;margin:0 0 14px;line-height:1.95;font-size:15.2px}
+.pair .k{color:var(--red);font-size:12.5px;letter-spacing:.12em;margin-right:6px}
 </style>
 </head>
 <body>
@@ -54,27 +60,22 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 </div>
 
 <h3>逐句注</h3>
-<table>
-<tr><th>漫天皆白</th><td>满天满地都是白，下雪。<b>四个字不写「雪」，只写「白」</b>——先给你看见，再让你知道是什么。</td></tr>
-<tr><th>雪里行军情更迫</th><td>迫，读 pò，急、逼。<b>雪越大，心里越急。</b>外头越难，里头越赶，这一句是全词的劲。</td></tr>
-<tr><th>头上高山</th><td>山在头顶上——仰头看，山压着天。<b>这是行军时的视角，不是写景的形容。</b></td></tr>
-<tr><th>风卷红旗过大关</th><td>卷，读 juǎn，风把旗裹起来、抻开。大关，险要的关口。<b>「过」字最实：旗是跟着人过去的。</b></td></tr>
-<tr><th>此行何去</th><td>这一趟往哪里去。又是一句问话——上一章《元旦》也有一问，这里再问一次。</td></tr>
-<tr><th>赣江风雪迷漫处</th><td>赣，读 gàn。赣江是江西的大河，南北贯省。迷漫，读 mí màn，风雪把天地糊成一片。<b>答的不是地名，是景象。</b></td></tr>
-<tr><th>命令昨颁</th><td>颁，读 bān，下达。昨天，令下来了。<b>「昨」字一落，前面所有的走，都成了奉命而行。</b></td></tr>
-<tr><th>十万工农下吉安</th><td>吉安，江西中部的城，赣江边。<b>「十万」是号称，非实数</b>；把工农合起来说，是声势。<b>「下」是朝着去的势，不是已经拿下。</b></td></tr>
-</table>
+<p class="line"><span class="s">漫天皆白</span>满天满地都是白，下雪。<b>四个字不写「雪」，只写「白」</b>——先给你看见，再让你知道是什么。</p>
+<p class="line"><span class="s">雪里行军情更迫</span>迫，读 pò，急、逼。<b>雪越大，心里越急。</b>外头越难，里头越赶，这一句是全词的劲。</p>
+<p class="line"><span class="s">头上高山</span>山在头顶上——仰头看，山压着天。<b>这是行军时的视角，不是写景的形容。</b></p>
+<p class="line"><span class="s">风卷红旗过大关</span>卷，读 juǎn，风把旗裹起来、抻开。大关，险要的关口。<b>「过」字最实：旗是跟着人过去的。</b></p>
+<p class="line"><span class="s">此行何去</span>这一趟往哪里去。又是一句问话——上一章《元旦》也有一问，这里再问一次。</p>
+<p class="line"><span class="s">赣江风雪迷漫处</span>赣，读 gàn。赣江是江西的大河，南北贯省。迷漫，读 mí màn，风雪把天地糊成一片。<b>答的不是地名，是景象。</b></p>
+<p class="line"><span class="s">命令昨颁</span>颁，读 bān，下达。昨天，令下来了。<b>「昨」字一落，前面所有的走，都成了奉命而行。</b></p>
+<p class="line"><span class="s">十万工农下吉安</span>吉安，江西中部的城，赣江边。<b>「十万」是号称，非实数</b>；把工农合起来说，是声势。<b>「下」是朝着去的势，不是已经拿下。</b></p>
 
 <h2>三　境诗对照</h2>
-<table>
-<tr><th>境</th><th>诗</th></tr>
-<tr><td>一九三零年二月，赣东山区大雪</td><td>「漫天皆白」——先见白，后知雪</td></tr>
-<tr><td>队伍自闽入赣，兼程北上</td><td>「雪里行军情更迫」——天难，人急，对着写</td></tr>
-<tr><td>广昌一带山高路窄，有关口</td><td>「头上高山，风卷红旗过大关」——仰视与过关</td></tr>
-<tr><td>目标：赣江流域，吉安</td><td>「此行何去？赣江风雪迷漫处」——以景代地</td></tr>
-<tr><td>二月陂头会议定攻吉安之策</td><td>「命令昨颁」——把行旅翻成军令</td></tr>
-<tr><td>工农群众与地方武装汇合，声势大</td><td>「十万工农下吉安」——数目上的气，非实数</td></tr>
-</table>
+<div class="pair"><span class="k">境</span>一九三零年二月，赣东山区大雪　<span class="k">诗</span>「漫天皆白」——先见白，后知雪</div>
+<div class="pair"><span class="k">境</span>队伍自闽入赣，兼程北上　<span class="k">诗</span>「雪里行军情更迫」——天难，人急，对着写</div>
+<div class="pair"><span class="k">境</span>广昌一带山高路窄，有关口　<span class="k">诗</span>「头上高山，风卷红旗过大关」——仰视与过关</div>
+<div class="pair"><span class="k">境</span>目标：赣江流域，吉安　<span class="k">诗</span>「此行何去？赣江风雪迷漫处」——以景代地</div>
+<div class="pair"><span class="k">境</span>二月陂头会议定攻吉安之策　<span class="k">诗</span>「命令昨颁」——把行旅翻成军令</div>
+<div class="pair"><span class="k">境</span>工农群众与地方武装汇合，声势大　<span class="k">诗</span>「十万工农下吉安」——数目上的气，非实数</div>
 
 <h2>四　判据</h2>
 <p><b>一、八句全在动，没有一句静景。</b>白是动的（雪在落），山是动的（人在往上走），旗是动的（风在卷），令是动的（刚下来）。<b>这首词的时间只有一天，甚至只有一段路。</b></p>

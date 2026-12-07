@@ -29,6 +29,12 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 .box p:last-child{margin-bottom:0}
 .end{font-size:12px;color:var(--ink2);letter-spacing:.08em;margin-top:40px;text-indent:0}
 @media(max-width:640px){.poem div{font-size:18px}p{font-size:16px}}
+
+.line{text-indent:0;margin:0 0 16px;line-height:2.05}
+.line .s{font-weight:600;color:var(--ink);letter-spacing:.06em}
+.line .s::after{content:"　"}
+.pair{text-indent:0;margin:0 0 14px;line-height:1.95;font-size:15.2px}
+.pair .k{color:var(--red);font-size:12.5px;letter-spacing:.12em;margin-right:6px}
 </style>
 </head>
 <body>
@@ -54,28 +60,22 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 </div>
 
 <h3>逐句注</h3>
-<table>
-<tr><th>万木霜天红烂漫</th><td>霜天，落霜的冬天。烂漫，红得铺开。<b>写的是经霜的树，不是春花。</b>南方的冬山，枫、乌桕经霜即红。</td></tr>
-<tr><th>天兵怒气冲霄汉</th><td>霄汉，云天。<b>「怒气」二字要紧：这一仗是憋着气打的</b>——退了几百里，等的就是这一刻。</td></tr>
-<tr><th>雾满龙冈千嶂暗</td><td>嶂，读 zhàng，像屏障一样的山。千嶂，一重重山。<b>雾是实景，也是遮蔽：敌人在雾里，看不见山上的人。</b></td></tr>
-<tr><th>齐声唤，前头捉了张辉瓒</th><td>瓒，读 zàn。<b>这是全词最口语的一句。</b>「齐声唤」三个字，是一片人声；「前头捉了」四个字，是传话的口气，不是捷报的文体。</td></tr>
-<tr><th>二十万军重入赣</th><td>重，读 chóng，再一次。<b>二十万是第二次「围剿」的兵（一九三一年四月），不是这一次的十万。</b>两个数目要分开。</td></tr>
-<tr><th>风烟滚滚来天半</th><td>风烟，人马扬起的尘与雾。来天半，从半空里压过来。<b>这一句写的是「看见敌来」，不是「迎上去打」。</b></td></tr>
-<tr><th>唤起工农千百万</th><td>唤起，发动起来。千百万，号称之数。</td></tr>
-<tr><th>同心干</th><td>三个字，短句，与上文的「齐声唤」相对。一唤一干，都是口语。</td></tr>
-<tr><th>不周山下红旗乱</th><td><b>不周山，神话里的山。</b>共工与颛顼争为帝，怒而触不周之山，天柱折、地维绝（见《淮南子·天文训》）。<b>「乱」不是混乱，是纷乱、多而翻动</b>——旗多，风大，红成一片。</td></tr>
-</table>
+<p class="line"><span class="s">万木霜天红烂漫</span>霜天，落霜的冬天。烂漫，红得铺开。<b>写的是经霜的树，不是春花。</b>南方的冬山，枫、乌桕经霜即红。</p>
+<p class="line"><span class="s">天兵怒气冲霄汉</span>霄汉，云天。<b>「怒气」二字要紧：这一仗是憋着气打的</b>——退了几百里，等的就是这一刻。</p>
+<p class="line"><span class="s">齐声唤，前头捉了张辉瓒</span>瓒，读 zàn。<b>这是全词最口语的一句。</b>「齐声唤」三个字，是一片人声；「前头捉了」四个字，是传话的口气，不是捷报的文体。</p>
+<p class="line"><span class="s">二十万军重入赣</span>重，读 chóng，再一次。<b>二十万是第二次「围剿」的兵（一九三一年四月），不是这一次的十万。</b>两个数目要分开。</p>
+<p class="line"><span class="s">风烟滚滚来天半</span>风烟，人马扬起的尘与雾。来天半，从半空里压过来。<b>这一句写的是「看见敌来」，不是「迎上去打」。</b></p>
+<p class="line"><span class="s">唤起工农千百万</span>唤起，发动起来。千百万，号称之数。</p>
+<p class="line"><span class="s">同心干</span>三个字，短句，与上文的「齐声唤」相对。一唤一干，都是口语。</p>
+<p class="line"><span class="s">不周山下红旗乱</span><b>不周山，神话里的山。</b>共工与颛顼争为帝，怒而触不周之山，天柱折、地维绝（见《淮南子·天文训》）。<b>「乱」不是混乱，是纷乱、多而翻动</b>——旗多，风大，红成一片。</p>
 
 <h2>三　境诗对照</h2>
-<table>
-<tr><th>境</th><th>诗</th></tr>
-<tr><td>一九三零年冬，敌约十万入赣，红军退入腹地</td><td>「万木霜天红烂漫，天兵怒气冲霄汉」——时令与士气</td></tr>
-<tr><td>十二月三十日，龙冈四面山、冬日大雾</td><td>「雾满龙冈千嶂暗」——地形与天气合一</td></tr>
-<tr><td>第十八师全没，师长张辉瓒被俘</td><td>「齐声唤，前头捉了张辉瓒」——以人声记战果</td></tr>
-<tr><td>一九三一年四月，第二次「围剿」二十万又到</td><td>「二十万军重入赣，风烟滚滚来天半」——望见新敌</td></tr>
-<tr><td>根据地发动群众，准备再战</td><td>「唤起工农千百万，同心干」——短句如口号</td></tr>
-<tr><td>以神话中的造反者自比</td><td>「不周山下红旗乱」——借共工之典</td></tr>
-</table>
+<div class="pair"><span class="k">境</span>一九三零年冬，敌约十万入赣，红军退入腹地　<span class="k">诗</span>「万木霜天红烂漫，天兵怒气冲霄汉」——时令与士气</div>
+<div class="pair"><span class="k">境</span>十二月三十日，龙冈四面山、冬日大雾　<span class="k">诗</span>「雾满龙冈千嶂暗」——地形与天气合一</div>
+<div class="pair"><span class="k">境</span>第十八师全没，师长张辉瓒被俘　<span class="k">诗</span>「齐声唤，前头捉了张辉瓒」——以人声记战果</div>
+<div class="pair"><span class="k">境</span>一九三一年四月，第二次「围剿」二十万又到　<span class="k">诗</span>「二十万军重入赣，风烟滚滚来天半」——望见新敌</div>
+<div class="pair"><span class="k">境</span>根据地发动群众，准备再战　<span class="k">诗</span>「唤起工农千百万，同心干」——短句如口号</div>
+<div class="pair"><span class="k">境</span>以神话中的造反者自比　<span class="k">诗</span>「不周山下红旗乱」——借共工之典</div>
 
 <h2>四　判据</h2>
 <p><b>一、这首词跨两个时间。</b>上阕是追记（龙冈，上年十二月），下阕是预望（二十万军，本年四月）。<b>写词的人在春天里同时看着刚打完的仗和将要来的仗，所以一首词里有两个「现在」。</b>读的人若不分开，就会把「二十万」当成龙冈那一仗的敌数。</p>

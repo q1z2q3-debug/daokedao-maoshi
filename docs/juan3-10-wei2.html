@@ -29,6 +29,12 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 .box p:last-child{margin-bottom:0}
 .end{font-size:12px;color:var(--ink2);letter-spacing:.08em;margin-top:40px;text-indent:0}
 @media(max-width:640px){.poem div{font-size:18px}p{font-size:16px}}
+
+.line{text-indent:0;margin:0 0 16px;line-height:2.05}
+.line .s{font-weight:600;color:var(--ink);letter-spacing:.06em}
+.line .s::after{content:"　"}
+.pair{text-indent:0;margin:0 0 14px;line-height:1.95;font-size:15.2px}
+.pair .k{color:var(--red);font-size:12.5px;letter-spacing:.12em;margin-right:6px}
 </style>
 </head>
 <body>
@@ -54,29 +60,24 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 </div>
 
 <h3>逐句注</h3>
-<table>
-<tr><th>白云山头云欲立</th><td>白云山在东固、富田之间。云像要立起来——写云的形状，也写阵前的紧。<b>「欲立」两个字，把云写成了人。</b></td></tr>
-<tr><th>白云山下呼声急</th><td>山上山下，一片急呼。<b>「急」字与上句的「立」字对着，一静一动。</b></td></tr>
-<tr><th>枯木朽株齐努力</th><td>朽，读 xiǔ；株，读 zhū，树桩。<b>作者一九六二年自注，说这句指根据地老弱病残都出力。</b>枯木朽株本是不能用之物，这里把不能用的也用上了。</td></tr>
-<tr><th>枪林逼</th><td>逼，读 bī，压过来。枪多得像林子，一步一步逼。<b>三个字，写的是敌人的阵。</b></td></tr>
-<tr><th>飞将军自重霄入</th><td><b>「飞将军」出《史记·李将军列传》</b>：李广善战，匈奴称他「汉之飞将军」。重霄，读 chóng xiāo，高空。<b>此处说红军从山上疾下，像从天而降。</b></td></tr>
-<tr><th>七百里驱十五日</th><td>驱，奔走。十五天走七百里，<b>是实数</b>：五月十六日至三十一日。</td></tr>
-<tr><th>赣水苍茫闽山碧</th><td>苍茫，读 cāng máng，远而模糊。碧，读 bì，青绿。<b>一句里两个省：赣水是江西，闽山是福建。</b>战线横跨两省，七个字就画出来了。</td></tr>
-<tr><th>横扫千军如卷席</th><td>卷席，读 juǎn xí，把席子一卷就收起来。<b>「如卷席」是比方，不是战报的写法。</b></td></tr>
-<tr><th>有人泣，为营步步嗟何及</th><td>泣，哭。为营步步，即「步步为营」的倒装。嗟，读 jiē，叹。何及，哪里来得及。<b>这是站在敌人的位置上写：你们的法子不灵了，哭也来不及。</b></td></tr>
-</table>
+<p class="line"><span class="s">白云山头云欲立</span>白云山在东固、富田之间。云像要立起来——写云的形状，也写阵前的紧。<b>「欲立」两个字，把云写成了人。</b></p>
+<p class="line"><span class="s">白云山下呼声急</span>山上山下，一片急呼。<b>「急」字与上句的「立」字对着，一静一动。</b></p>
+<p class="line"><span class="s">枯木朽株齐努力</span>朽，读 xiǔ；株，读 zhū，树桩。<b>作者一九六二年自注，说这句指根据地老弱病残都出力。</b>枯木朽株本是不能用之物，这里把不能用的也用上了。</p>
+<p class="line"><span class="s">枪林逼</span>逼，读 bī，压过来。枪多得像林子，一步一步逼。<b>三个字，写的是敌人的阵。</b></p>
+<p class="line"><span class="s">飞将军自重霄入</span><b>「飞将军」出《史记·李将军列传》</b>：李广善战，匈奴称他「汉之飞将军」。重霄，读 chóng xiāo，高空。<b>此处说红军从山上疾下，像从天而降。</b></p>
+<p class="line"><span class="s">七百里驱十五日</span>驱，奔走。十五天走七百里，<b>是实数</b>：五月十六日至三十一日。</p>
+<p class="line"><span class="s">赣水苍茫闽山碧</span>苍茫，读 cāng máng，远而模糊。碧，读 bì，青绿。<b>一句里两个省：赣水是江西，闽山是福建。</b>战线横跨两省，七个字就画出来了。</p>
+<p class="line"><span class="s">横扫千军如卷席</span>卷席，读 juǎn xí，把席子一卷就收起来。<b>「如卷席」是比方，不是战报的写法。</b></p>
+<p class="line"><span class="s">有人泣，为营步步嗟何及</span>泣，哭。为营步步，即「步步为营」的倒装。嗟，读 jiē，叹。何及，哪里来得及。<b>这是站在敌人的位置上写：你们的法子不灵了，哭也来不及。</b></p>
 
 <h2>三　境诗对照</h2>
-<table>
-<tr><th>境</th><th>诗</th></tr>
-<tr><td>一九三一年四月，二十万敌分八百里推进，步步为营</td><td>「枪林逼」——三个字写其阵</td></tr>
-<tr><td>五月十六日，白云山（东固、富田间）首战</td><td>「白云山头云欲立，白云山下呼声急」</td></tr>
-<tr><td>根据地老弱都上前支前</td><td>「枯木朽株齐努力」——作者自注可证</td></tr>
-<tr><td>红军自山上疾下，出敌不意</td><td>「飞将军自重霄入」——借李广之号</td></tr>
-<tr><td>五月十六日至三十一日，十五天，七百里，五战五捷</td><td>「七百里驱十五日」——实数</td></tr>
-<tr><td>战线自赣江到建宁，跨江西、福建</td><td>「赣水苍茫闽山碧」——一句两省</td></tr>
-<tr><td>敌「步步为营」之法被破</td><td>「有人泣，为营步步嗟何及」——以敌之口收尾</td></tr>
-</table>
+<div class="pair"><span class="k">境</span>一九三一年四月，二十万敌分八百里推进，步步为营　<span class="k">诗</span>「枪林逼」——三个字写其阵</div>
+<div class="pair"><span class="k">境</span>五月十六日，白云山（东固、富田间）首战　<span class="k">诗</span>「白云山头云欲立，白云山下呼声急」</div>
+<div class="pair"><span class="k">境</span>根据地老弱都上前支前　<span class="k">诗</span>「枯木朽株齐努力」——作者自注可证</div>
+<div class="pair"><span class="k">境</span>红军自山上疾下，出敌不意　<span class="k">诗</span>「飞将军自重霄入」——借李广之号</div>
+<div class="pair"><span class="k">境</span>五月十六日至三十一日，十五天，七百里，五战五捷　<span class="k">诗</span>「七百里驱十五日」——实数</div>
+<div class="pair"><span class="k">境</span>战线自赣江到建宁，跨江西、福建　<span class="k">诗</span>「赣水苍茫闽山碧」——一句两省</div>
+<div class="pair"><span class="k">境</span>敌「步步为营」之法被破　<span class="k">诗</span>「有人泣，为营步步嗟何及」——以敌之口收尾</div>
 
 <h2>四　判据</h2>
 <p><b>一、这首词的骨架是数字，不是形容词。</b>「七百里」「十五日」都是实数，与「横扫千军如卷席」的气势并列。<b>气势有数字托着，才不空。</b>上一首的「二十万」也是这样：数目越实，口气越稳。</p>

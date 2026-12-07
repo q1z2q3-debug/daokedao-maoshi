@@ -29,6 +29,12 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 .box p:last-child{margin-bottom:0}
 .end{font-size:12px;color:var(--ink2);letter-spacing:.08em;margin-top:40px;text-indent:0}
 @media(max-width:640px){.poem div{font-size:18px}p{font-size:16px}}
+
+.line{text-indent:0;margin:0 0 16px;line-height:2.05}
+.line .s{font-weight:600;color:var(--ink);letter-spacing:.06em}
+.line .s::after{content:"　"}
+.pair{text-indent:0;margin:0 0 14px;line-height:1.95;font-size:15.2px}
+.pair .k{color:var(--red);font-size:12.5px;letter-spacing:.12em;margin-right:6px}
 </style>
 </head>
 <body>
@@ -55,27 +61,19 @@ th{background:var(--paper2);font-weight:600;letter-spacing:.06em;white-space:now
 </div>
 
 <h3>逐句注</h3>
-<table>
-<tr><th>人生易老天难老</th><td>人容易老，天不容易老。「易」「难」两个字对着用。<b>唐人李贺有「天若有情天亦老」（《金铜仙人辞汉歌》），此处反着说：天不老，是因为天无情。</b>他把这句老话拆开，做成一副对子。</td></tr>
-<tr><th>岁岁重阳</th><td>年年都有重阳。重阳是农历九月初九，古时登高、赏菊、饮酒。<b>「岁岁」是把人放到「年」的尺子上量。</b></td></tr>
-<tr><th>今又重阳</td><td>「又」字一压：年年有，今年又有，可今年这个人不在去年的地方。</td></tr>
-<tr><th>战地黄花分外香</th><td>黄花，菊。重阳赏菊是老例。<b>「战地」是实语</b>：闽西这一片刚打完仗。<b>「分外」是全词的题眼</b>：花还是那花，地方是战场，香就「分外」了。</td></tr>
-<tr><th>一年一度秋风劲</th><td>劲，读 jìng，有力、硬。秋风不是「凉」，是「劲」。<b>这个字有身体在里头：病刚好的人，最知道风有多硬。</b></td></tr>
-<tr><th>不似春光</td><td>不像春天。这一句是退一步。</td></tr>
-<tr><th>胜似春光</td><td>比春天还好。这一句是进一步。<b>「不似」「胜似」，词牌逼出来的对句，也是他自己下的断语。</b></td></tr>
-<tr><th>寥廓江天万里霜</th><td>寥廓，读 liáo kuò，高远空阔，出《楚辞》一路的用法。江天，江与天相接处。霜，秋霜。<b>全词落在「霜」字上，不落在「香」字上。</b></td></tr>
-</table>
+<p class="line"><span class="s">人生易老天难老</span>人容易老，天不容易老。「易」「难」两个字对着用。<b>唐人李贺有「天若有情天亦老」（《金铜仙人辞汉歌》），此处反着说：天不老，是因为天无情。</b>他把这句老话拆开，做成一副对子。</p>
+<p class="line"><span class="s">岁岁重阳</span>年年都有重阳。重阳是农历九月初九，古时登高、赏菊、饮酒。<b>「岁岁」是把人放到「年」的尺子上量。</b></p>
+<p class="line"><span class="s">战地黄花分外香</span>黄花，菊。重阳赏菊是老例。<b>「战地」是实语</b>：闽西这一片刚打完仗。<b>「分外」是全词的题眼</b>：花还是那花，地方是战场，香就「分外」了。</p>
+<p class="line"><span class="s">一年一度秋风劲</span>劲，读 jìng，有力、硬。秋风不是「凉」，是「劲」。<b>这个字有身体在里头：病刚好的人，最知道风有多硬。</b></p>
+<p class="line"><span class="s">寥廓江天万里霜</span>寥廓，读 liáo kuò，高远空阔，出《楚辞》一路的用法。江天，江与天相接处。霜，秋霜。<b>全词落在「霜」字上，不落在「香」字上。</b></p>
 
 <h2>三　境诗对照</h2>
-<table>
-<tr><th>境</th><th>诗</th></tr>
-<tr><td>重阳，登高赏菊的旧俗</td><td>「岁岁重阳。今又重阳」——用旧节令起兴</td></tr>
-<tr><td>上杭刚克，城外围仍在打</td><td>「战地黄花分外香」——「战地」不是修饰，是地点</td></tr>
-<tr><td>八月疟疾病重，十月方能起身</td><td>「一年一度秋风劲」——「劲」字里有身子</td></tr>
-<tr><td>九月来信到，前委之职将复</td><td>「胜似春光」——退一步再进一步，是断语不是口号</td></tr>
-<tr><td>临江楼临汀江，江天相接</td><td>「寥廓江天万里霜」——由眼前江天推到万里</td></tr>
-<tr><td>上一章：诗里没有他；这一章：第一句就是他</td><td>「人生易老天难老」——镜头收回自身</td></tr>
-</table>
+<div class="pair"><span class="k">境</span>重阳，登高赏菊的旧俗　<span class="k">诗</span>「岁岁重阳。今又重阳」——用旧节令起兴</div>
+<div class="pair"><span class="k">境</span>上杭刚克，城外围仍在打　<span class="k">诗</span>「战地黄花分外香」——「战地」不是修饰，是地点</div>
+<div class="pair"><span class="k">境</span>八月疟疾病重，十月方能起身　<span class="k">诗</span>「一年一度秋风劲」——「劲」字里有身子</div>
+<div class="pair"><span class="k">境</span>九月来信到，前委之职将复　<span class="k">诗</span>「胜似春光」——退一步再进一步，是断语不是口号</div>
+<div class="pair"><span class="k">境</span>临江楼临汀江，江天相接　<span class="k">诗</span>「寥廓江天万里霜」——由眼前江天推到万里</div>
+<div class="pair"><span class="k">境</span>上一章：诗里没有他；这一章：第一句就是他　<span class="k">诗</span>「人生易老天难老」——镜头收回自身</div>
 
 <h2>四　判据</h2>
 <p><b>一、这是全书七卷里第一首「人」当头的词。</b>《蒋桂战争》通篇没有一个人称，《重阳》第一句就是「人生」。《井冈山》写「我自岿然不动」，那是姿态；这里写「人生易老」，是身世。<b>三首词排在一卷里，正好看出他从「写形势」往「写自己」挪了一步。</b></p>
