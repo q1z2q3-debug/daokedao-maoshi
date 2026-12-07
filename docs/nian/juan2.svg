@@ -6,14 +6,29 @@
 <text x="80" y="100" font-size="16.5" letter-spacing="5" fill="#5A5348">润泽说　道可道之毛诗证境</text>
 <text x="80" y="158" font-size="35" letter-spacing="4">卷二　立身　境 · 诗 · 年</text>
 <text x="80" y="196" font-size="14" letter-spacing="3" fill="#5A5348">一九一七—一九二七　·　正编3章为实点，宽口径同年他作为淡点</text>
-<line x1="110" y1="330" x2="2270" y2="330" stroke="#C9BFA9" stroke-width="1"/>
-<text x="110" y="322" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">境</text>
-<line x1="974.0" y1="300" x2="974.0" y2="566" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>
-<text x="981.0" y="292" font-size="15" letter-spacing="1.5" fill="#7A5A46">建党</text>
-<line x1="1778.0" y1="300" x2="1778.0" y2="566" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>
-<text x="1785.0" y="292" font-size="15" letter-spacing="1.5" fill="#7A5A46">五卅</text>
-<line x1="2180.0" y1="300" x2="2180.0" y2="566" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>
-<text x="2187.0" y="292" font-size="15" letter-spacing="1.5" fill="#7A5A46">大革命失败</text>
+<line x1="110" y1="338" x2="2270" y2="338" stroke="#C9BFA9" stroke-width="1"/>
+<text x="110" y="332" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">境</text>
+<line x1="974.0" y1="308" x2="974.0" y2="566" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>
+<text x="981.0" y="300" font-size="15" letter-spacing="1.5" fill="#7A5A46">建党</text>
+<line x1="1778.0" y1="308" x2="1778.0" y2="566" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>
+<text x="1785.0" y="300" font-size="15" letter-spacing="1.5" fill="#7A5A46">五卅</text>
+<line x1="2180.0" y1="308" x2="2180.0" y2="566" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>
+<text x="2187.0" y="300" font-size="15" letter-spacing="1.5" fill="#7A5A46">大革命失败</text>
+<text x="110" y="426.0" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">数</text>
+<rect x="170.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.62"/>
+<rect x="371.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.51"/>
+<rect x="572.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.29"/>
+<rect x="773.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.07"/>
+<rect x="974.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.18"/>
+<rect x="1175.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.07"/>
+<rect x="1376.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.18"/>
+<rect x="1577.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.07"/>
+<rect x="1778.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.29"/>
+<rect x="1979.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.07"/>
+<rect x="2180.0" y="406" width="201.0" height="30" fill="#994433" opacity="0.40"/>
+<line x1="110" y1="406" x2="2270" y2="406" stroke="#D6CEBE" stroke-width=".8"/>
+<line x1="110" y1="436" x2="2270" y2="436" stroke="#D6CEBE" stroke-width=".8"/>
+<text x="110" y="456" font-size="11.4" letter-spacing="1" fill="#8A7A66">色深为是年诗作之数（正编＋他作合计），深者多，浅者寡</text>
 <line x1="110" y1="566" x2="2270" y2="566" stroke="#994433" stroke-width="1.8"/>
 <text x="110" y="618" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">诗</text>
 <line x1="170.0" y1="566" x2="170.0" y2="573" stroke="#5A5348" stroke-width="0.6" opacity=".65"/>
@@ -30,7 +45,7 @@
 <text x="1778.0" y="604" font-size="12.5" fill="#5A5348" text-anchor="middle">1925</text>
 <line x1="1979.0" y1="566" x2="1979.0" y2="573" stroke="#5A5348" stroke-width="0.6" opacity=".65"/>
 <line x1="2180.0" y1="566" x2="2180.0" y2="573" stroke="#5A5348" stroke-width="0.6" opacity=".65"/>
-<text x="2174.0" y="604" font-size="12.5" fill="#5A5348" text-anchor="end">1927</text>
+<text x="2160.0" y="604" font-size="12.5" fill="#5A5348" text-anchor="end">1927</text>
 <circle cx="170.0" cy="566" r="7.2" fill="#994433"/>
 <text x="170.0" y="547" font-size="13.5" fill="#994433" text-anchor="middle">1</text>
 <circle cx="1778.0" cy="566" r="7.2" fill="#994433"/>

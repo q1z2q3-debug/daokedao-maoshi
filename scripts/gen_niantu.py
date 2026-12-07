@@ -84,8 +84,8 @@ def build(vol, pages, wide):
     o.append(f'<text x="80" y="196" font-size="14" letter-spacing="3" fill="#5A5348">{VOLS[vol]["span"]}　·　正编{len(pages)}章为实点，宽口径同年他作为淡点</text>')
 
     # 境带：时代之事，标于轴上方
-    o.append(f'<line x1="{x0-60}" y1="330" x2="{x1+90}" y2="330" stroke="#C9BFA9" stroke-width="1"/>')
-    o.append(f'<text x="{x0-60}" y="322" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">境</text>')
+    o.append(f'<line x1="{x0-60}" y1="338" x2="{x1+90}" y2="338" stroke="#C9BFA9" stroke-width="1"/>')
+    o.append(f'<text x="{x0-60}" y="332" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">境</text>')
     used = {}
     for (y, txt) in VOLS[vol]['marks']:
         if y < lo: yy = lo
@@ -93,9 +93,25 @@ def build(vol, pages, wide):
         else: yy = y
         xx = X(yy)
         k = used.get(int(xx)//150, 0); used[int(xx)//150] = k + 1
-        ty = 292 - (k % 2) * 24
+        ty = 300 - (k % 2) * 24
         o.append(f'<line x1="{xx:.1f}" y1="{ty+8}" x2="{xx:.1f}" y2="{axis}" stroke="#C9BFA9" stroke-width=".8" stroke-dasharray="3 4" opacity=".75"/>')
         o.append(f'<text x="{xx+7:.1f}" y="{ty}" font-size="15" letter-spacing="1.5" fill="#7A5A46">{esc(txt)}</text>')
+
+    # 密度带：按年计数，色深即多
+    cnt = {}
+    for (y, t, sub) in pages: cnt[y] = cnt.get(y, 0) + 1
+    for (y, t, r) in wide: cnt[y] = cnt.get(y, 0) + 1
+    by, bh = 406, 30
+    step = (x1 - x0) / (hi - lo)
+    o.append(f'<text x="{x0-60}" y="{by+bh/2+5}" font-size="13" letter-spacing="6" fill="#994433" text-anchor="start">数</text>')
+    for y in range(lo, hi + 1):
+        c = cnt.get(y, 0)
+        a = min(0.07 + 0.11 * c, 0.62)
+        xx = X(y)
+        o.append(f'<rect x="{xx:.1f}" y="{by}" width="{step:.1f}" height="{bh}" fill="#994433" opacity="{a:.2f}"/>')
+    o.append(f'<line x1="{x0-60}" y1="{by}" x2="{x1+90}" y2="{by}" stroke="#D6CEBE" stroke-width=".8"/>')
+    o.append(f'<line x1="{x0-60}" y1="{by+bh}" x2="{x1+90}" y2="{by+bh}" stroke="#D6CEBE" stroke-width=".8"/>')
+    o.append(f'<text x="{x0-60}" y="{by+bh+20}" font-size="11.4" letter-spacing="1" fill="#8A7A66">色深为是年诗作之数（正编＋他作合计），深者多，浅者寡</text>')
 
     # 轴
     o.append(f'<line x1="{x0-60}" y1="{axis}" x2="{x1+90}" y2="{axis}" stroke="#994433" stroke-width="1.8"/>')
@@ -106,7 +122,7 @@ def build(vol, pages, wide):
         if big or y in (lo, hi):
             anch = 'middle'; ox = 0
             if y == lo: anch, ox = 'start', 15
-            elif y == hi: anch, ox = 'end', -6
+            elif y == hi: anch, ox = 'end', -20
             o.append(f'<text x="{xx + ox:.1f}" y="{axis + 38}" font-size="12.5" fill="#5A5348" text-anchor="{anch}">{y}</text>')
 
     # 正编：点＋序号；题名归入图下清单，避免长题压字
