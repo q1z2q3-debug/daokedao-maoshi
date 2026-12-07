@@ -168,7 +168,7 @@ def tiao(p):
     cols = p.get("pre") or pack(lines, p.get("per") or max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1))
     per = max(len(c) for c in cols)
     W = int(150 + (len(cols) + 1) * colw + 40)
-    H = int(140 + per * step + F * 0.9) + 30
+    H = int(180 + per * step + F * 1.8) + 30
     rnd = random.Random(p["seed"])
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          f'<rect width="{W}" height="{H}" fill="{PAPERS[0]}"/>',
@@ -397,6 +397,11 @@ POEMS = [
          size=48, cw=1.30, seed=1934, fz="zhi", sfz="mao",
          pre=["东方欲晓", "莫道君行早", "踏遍青山人未老", "风景这边独好",
               "会昌城外高峰", "颠连直接东溟", "战士指看南粤", "更加郁郁葱葱"]),
+    dict(slug="shiliuziling", style="tiao", title="十六字令", sub="三首", year="一九三四至三五年长征途中",
+         size=43, seed=1934, fz="mao", sfz="long",
+         pre=["山快马加鞭未下鞍惊回首离天三尺三",
+              "山倒海翻江卷巨澜奔腾急万马战犹酣",
+              "山刺破青天锷未残天欲堕赖以拄其间"]),
 ]
 
 
