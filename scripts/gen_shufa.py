@@ -518,6 +518,10 @@ POEMS = [
     dict(slug="xianrendong", style="shan", title="七绝", sub="题仙人洞照", year="一九六一年九月",
          size=36, per=7, span=33, pad=74, seed=1961, fz="xw", sfz="mao",
          lines=["暮色苍茫看劲松", "乱云飞渡仍从容", "天生一个仙人洞", "无限风光在险峰"]),
+    dict(slug="heguomoruo", style="tiao", title="七律", sub="和郭沫若同志", year="一九六一年十一月",
+         size=46, st=1.26, cw=1.62, seed=1961, fz="mao", sfz="msz",
+         pre=["一从大地起风雷", "便有精生白骨堆", "僧是愚氓犹可训", "妖为鬼蜮必成灾",
+              "金猴奋起千钧棒", "玉宇澄清万里埃", "今日欢呼孙大圣", "只缘妖雾又重来"]),
 ]
 
 
