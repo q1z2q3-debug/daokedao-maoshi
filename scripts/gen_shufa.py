@@ -253,7 +253,7 @@ def heng(p):
 
 def shan(p):
     """扇面：上弧展开，字沿半径由外向内心落，随列旋转"""
-    cols = pack(p["lines"], p.get("per", 7))
+    cols = p.get("pre") or pack(p.get("lines", []), p.get("per", 7))
     n = len(cols); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz")
     R, rin, span = 566.0, 208.0, p.get("span", 54.0)
     W, H = 1250, 812
@@ -387,6 +387,10 @@ POEMS = [
          size=50, cr=1.86, seed=1932, fz="zhi", sfz="xw",
          pre=["白云山头云欲立", "白云山下呼声急", "枯木朽株齐努力", "枪林逼飞将军自重霄入",
               "七百里驱十五日", "赣水苍茫闽山碧", "横扫千军如卷席", "有人泣为营步步嗟何及"]),
+    dict(slug="dabaidi", style="shan", title="菩萨蛮", sub="大柏地", year="一九三三年夏",
+         size=30, span=60.0, seed=1933, fz="msz", sfz="long",
+         pre=["赤橙黄绿青蓝紫", "谁持彩练当空舞", "雨后复斜阳", "关山阵阵苍",
+              "当年鏖战急", "弹洞前村壁", "装点此关山", "今朝更好看"]),
 ]
 
 
