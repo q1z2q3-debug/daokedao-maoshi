@@ -166,6 +166,7 @@ def tiao(p):
     """条幅：窄长三列（或按 pre 预分列），字大，无界格，列头参差，落款左下"""
     lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.12; colw = F * 1.54
     cols = p.get("pre") or pack(lines, p.get("per") or max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1))
+    cols = [[ch for ch in c] if isinstance(c, str) else list(c) for c in cols]
     per = max(len(c) for c in cols)
     W = int(150 + (len(cols) + 1) * colw + 40)
     H = int(180 + per * step + F * 1.8) + 30
@@ -421,6 +422,11 @@ POEMS = [
                 "山舞银蛇", "原驰蜡象", "欲与天公试比高", "须晴日", "看红装素裹", "分外妖娆",
                 "江山如此多娇", "引无数英雄竞折腰", "惜秦皇汉武", "略输文采", "唐宗宋祖", "稍逊风骚",
                 "一代天骄", "成吉思汗", "只识弯弓射大雕", "俱往矣", "数风流人物", "还看今朝"]),
+    dict(slug="zengdingling", style="tiao", title="临江仙", sub="赠丁玲", year="一九三六年十二月",
+         size=58, seed=1936, fz="zhi", sfz="long",
+         pre=["壁上红旗飘落照西风漫卷孤城","保安人物一时新洞中开宴会",
+              "招待出牢人纤笔一枝谁与似","三千毛瑟精兵阵图开向陇山东",
+              "昨天文小姐今日武将军"]),
 ]
 
 
