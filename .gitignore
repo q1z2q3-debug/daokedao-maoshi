@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 dist/
+
+# 生成用字库（不入库，SVG 已内嵌轮廓）
+assets/fonts/
+*.ttf
