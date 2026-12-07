@@ -35,18 +35,40 @@ RED = "#9A3F31"
 GREY = "#6B6357"
 
 
+_FB = {}
+
+def _fb():
+    """字库缺字（如「飏」五款皆无）时，回落到系统 Noto Serif CJK SC，保证一幅里不漏字"""
+    if "f" not in _FB:
+        path = "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc"
+        _FB["f"] = TTFont(path, fontNumber=2) if os.path.exists(path) else None
+    return _FB["f"]
+
+
+def _gly_raw(ch, key):
+    f = fobj(key)
+    gs = f.getGlyphSet()
+    nm = f.getBestCmap().get(ord(ch))
+    if not nm:
+        return None
+    pen = SVGPathPen(gs)
+    gs[nm].draw(pen)
+    return pen.getCommands()
+
+
 def gly(ch, key="msz"):
     ck = (key, ch)
     if ck not in CACHE:
-        f = fobj(key)
-        gs = f.getGlyphSet()
-        nm = f.getBestCmap().get(ord(ch))
-        if not nm:
-            CACHE[ck] = None
-        else:
-            pen = SVGPathPen(gs)
-            gs[nm].draw(pen)
-            CACHE[ck] = pen.getCommands()
+        CACHE[ck] = _gly_raw(ch, key)
+        if CACHE[ck] is None:
+            fb = _fb()
+            if fb is not None:
+                gs = fb.getGlyphSet()
+                nm = fb.getBestCmap().get(ord(ch))
+            if fb is not None and nm:
+                pen = SVGPathPen(gs)
+                gs[nm].draw(pen)
+                CACHE[ck] = pen.getCommands()
     return CACHE[ck]
 
 
@@ -478,6 +500,10 @@ POEMS = [
          pre=["才饮长沙水又食武昌鱼", "万里长江横渡极目楚天舒", "不管风吹浪打胜似闲庭信步",
               "今日得宽余子在川上曰", "逝者如斯夫风樯动龟蛇静", "起宏图一桥飞架南北",
               "天堑变通途更立西江石壁", "截断巫山云雨高峡出平湖", "神女应无恙当惊世界殊"]),
+    dict(slug="dalishuyi", style="heng", title="蝶恋花", sub="答李淑一", year="一九五七年五月",
+         size=54, cr=1.92, seed=1957, fz="xw", sfz="msz",
+         pre=["我失骄杨君失柳", "杨柳轻飏直上重霄九", "问讯吴刚何所有", "吴刚捧出桂花酒",
+              "寂寞嫦娥舒广袖", "万里长空且为忠魂舞", "忽报人间曾伏虎", "泪飞顿作倾盆雨"]),
 ]
 
 
