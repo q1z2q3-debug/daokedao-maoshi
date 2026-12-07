@@ -13,32 +13,46 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT = os.path.join(ROOT, "assets/fonts/MaShanZheng.ttf")
-FONT_OBJ = TTFont(FONT)
+FONTS = {
+    "msz":  "MaShanZheng.ttf",          # 马善政毛笔楷 —— 楷势，拙重
+    "zhi":  "ZhiMangXing-Regular.ttf",  # 志莽行书 —— 行草，连带多
+    "long": "LongCang-Regular.ttf",     # 龙藏 —— 行楷，瘦劲
+    "mao":  "LiuJianMaoCao-Regular.ttf",# 刘建毛草 —— 草书，奔放
+}
+_FOBJ = {}
 OUT = os.path.join(ROOT, "docs/shufa")
-
 CACHE = {}
+
+
+def fobj(key):
+    if key not in _FOBJ:
+        _FOBJ[key] = TTFont(os.path.join(ROOT, "assets/fonts", FONTS[key]))
+    return _FOBJ[key]
 PAPERS = ["#F6F2E8", "#F4EFE3", "#F7F4EC", "#F3ECDF"]
 INK = "#1B1A18"
 RED = "#9A3F31"
 GREY = "#6B6357"
 
 
-def gly(ch):
-    if ch not in CACHE:
-        gs = FONT_OBJ.getGlyphSet()
-        nm = FONT_OBJ.getBestCmap().get(ord(ch))
+def gly(ch, key="msz"):
+    ck = (key, ch)
+    if ck not in CACHE:
+        f = fobj(key)
+        gs = f.getGlyphSet()
+        nm = f.getBestCmap().get(ord(ch))
         if not nm:
-            CACHE[ch] = None
+            CACHE[ck] = None
         else:
             pen = SVGPathPen(gs)
             gs[nm].draw(pen)
-            CACHE[ch] = pen.getCommands()
-    return CACHE[ch]
+            CACHE[ck] = pen.getCommands()
+    return CACHE[ck]
 
 
-def char(ch, x, y, size, rot=0.0, ink=INK, op=1.0):
-    d = gly(ch)
+def char(ch, x, y, size, rot=0.0, ink=INK, op=1.0, font="msz"):
+    d = gly(ch, font)
+    if d is None and font != "msz":
+        d = gly(ch, "msz")
     if not d:
         return ""
     k = size / 1000.0
@@ -49,7 +63,7 @@ def char(ch, x, y, size, rot=0.0, ink=INK, op=1.0):
             % (d, x, y, k, -k, ink, op))
 
 
-def seal(x, y, s, quad, kind="zhu"):
+def seal(x, y, s, quad, kind="zhu", font="msz"):
     o = []
     if kind == "bai":
         o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity="0.88"/>'
@@ -63,7 +77,7 @@ def seal(x, y, s, quad, kind="zhu"):
     for i, chin in enumerate(quad):
         cx = x + cell * (i % 2) + cell / 2
         cy = y + cell * (i // 2) + cell / 2
-        o.append(char(chin, cx - sz / 2, cy + sz * 0.34, sz, ink=fg, op=1.0))
+        o.append(char(chin, cx - sz / 2, cy + sz * 0.34, sz, ink=fg, op=1.0, font=font))
     return "".join(o)
 
 
@@ -88,13 +102,13 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def title_block(p, x, y, F, size=0.56):
+def title_block(p, x, y, F, size=0.56, font="msz"):
     o = []
     for i, ch in enumerate(p["title"]):
-        o.append(char(ch, x, y + i * F * 0.60, F * size, op=0.95))
+        o.append(char(ch, x, y + i * F * 0.60, F * size, op=0.95, font=font))
     ty = y + len(p["title"]) * F * 0.60 + F * 0.42
     for i, ch in enumerate(p["sub"]):
-        o.append(char(ch, x + F * 0.05, ty + i * F * 0.46, F * 0.36, op=0.9))
+        o.append(char(ch, x + F * 0.05, ty + i * F * 0.46, F * 0.36, op=0.9, font=font))
     return "".join(o)
 
 
@@ -103,16 +117,16 @@ def sign_tall(p, F):
     return len(p["year"]) * F * 0.44 + F * 0.22 + F * 0.74
 
 
-def sign_block(p, x, y, F, kind="zhu2"):
+def sign_block(p, x, y, F, kind="zhu2", font="msz", sfont="msz"):
     o = []
     yy = y
     for ch in p["year"]:
-        o.append(char(ch, x, yy, F * 0.38, op=0.9))
+        o.append(char(ch, x, yy, F * 0.38, op=0.9, font=font))
         yy += F * 0.44
     if kind == "zhu2":
-        o.append(seal(x - F * 0.06, yy + F * 0.18, F * 0.70, ["毛", "诗", "证", "境"], "zhu"))
+        o.append(seal(x - F * 0.06, yy + F * 0.18, F * 0.70, ["毛", "诗", "证", "境"], "zhu", sfont))
     else:
-        o.append(seal(x - F * 0.06, yy + F * 0.18, F * 0.60, ["证", "境", "毛", "诗"], "bai"))
+        o.append(seal(x - F * 0.06, yy + F * 0.18, F * 0.60, ["证", "境", "毛", "诗"], "bai", sfont))
     return "".join(o)
 
 
@@ -141,7 +155,7 @@ def note(W, H, extra):
 
 def tiao(p):
     """条幅：窄长三列，字大，无界格，列头参差，落款左下"""
-    lines = p["lines"]; F = p["size"]; step = F * 1.12; colw = F * 1.54
+    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.12; colw = F * 1.54
     per = max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1)
     cols = pack(lines, per)
     W = int(150 + (len(cols) + 1) * colw + 40)
@@ -155,9 +169,9 @@ def tiao(p):
         top = y0 + rnd.uniform(-10, 10)
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-2.2, 2.2), top + i * step + rnd.uniform(-2.6, 2.6),
-                          F * rnd.uniform(0.96, 1.05), op=rnd.uniform(0.87, 1.0)))
-    o.append(title_block(p, W - 108, 92, F * 0.86))
-    o.append(sign_block(p, 92, H - 60 - sign_tall(p, F), F))
+                          F * rnd.uniform(0.96, 1.05), op=rnd.uniform(0.87, 1.0), font=fz))
+    o.append(title_block(p, W - 108, 92, F * 0.86, font=sf))
+    o.append(sign_block(p, 92, H - 60 - sign_tall(p, F), F, font=sf, sfont=sf))
     o.append(note(W, H, f"条幅 · {len(cols)}行 · 无界格 · 列头参差"))
     o.append("</svg>")
     return "".join(o), W, H
@@ -165,7 +179,7 @@ def tiao(p):
 
 def dou(p):
     """斗方：正方，乌丝栏界格，列齐，落款左列，白文印"""
-    lines = p["lines"]; F = p["size"]; step = F * 1.10; colw = F * 1.32
+    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.10; colw = F * 1.32
     per = p.get("per", 10)
     cols = pack(lines, per)
     mx, my = 108, 114
@@ -183,17 +197,17 @@ def dou(p):
         x = W - mx - F * 0.85 - c * colw
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.6, 1.6), y0 + i * step + rnd.uniform(-1.6, 1.6),
-                          F * rnd.uniform(0.98, 1.02), op=rnd.uniform(0.9, 1.0)))
-    o.append(title_block(p, W - mx + F * 0.10, my + F * 0.5, F * 0.94))
-    o.append(sign_block(p, mx + F * 0.2, H - 52 - sign_tall(p, F), F, "bai"))
-    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印"))
+                          F * rnd.uniform(0.98, 1.02), op=rnd.uniform(0.9, 1.0), font=fz))
+    o.append(title_block(p, W - mx + F * 0.10, my + F * 0.5, F * 0.94, font=sf))
+    o.append(sign_block(p, mx + F * 0.2, H - 52 - sign_tall(p, F), F, "bai", font=sf, sfont=sf))
+    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印" + (" · 草书连省，辨字以上方正文为准" if p.get("fz") == "mao" else "")))
     o.append("</svg>")
     return "".join(o), W, H
 
 
 def heng(p):
     """手卷：横幅，行十一，整行微右倾，无界格，题在右端，落款左端横排双印"""
-    lines = p["lines"]; F = p["size"]; step = F * 1.08; colw = F * 1.36
+    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.08; colw = F * 1.36
     per = p.get("per", 11)
     cols = pack(lines, per)
     top = 92
@@ -207,13 +221,13 @@ def heng(p):
         x = W - 92 - F * 1.20 - c * colw
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.4, 1.4) - i * 1.7, y0 + i * step + rnd.uniform(-1.4, 1.4),
-                          F * rnd.uniform(0.975, 1.02), rot=rnd.uniform(-0.7, 0.7), op=rnd.uniform(0.9, 1.0)))
-    o.append(title_block(p, W - 74 - F * 0.80, top + F * 0.70, F * 0.80))
+                          F * rnd.uniform(0.975, 1.02), rot=rnd.uniform(-0.7, 0.7), op=rnd.uniform(0.9, 1.0), font=fz))
+    o.append(title_block(p, W - 74 - F * 0.80, top + F * 0.70, F * 0.80, font=sf))
     sx, yy = 92, H - 132
     for k, ch in enumerate(p["year"]):
         o.append(char(ch, sx + k * F * 0.42, yy, F * 0.34, op=0.9))
-    o.append(seal(sx, yy + 20, F * 0.58, ["毛", "诗", "证", "境"], "zhu"))
-    o.append(seal(sx + F * 0.74, yy + 20, F * 0.46, ["润", "泽", "摹", "本"], "bai"))
+    o.append(seal(sx, yy + 20, F * 0.58, ["毛", "诗", "证", "境"], "zhu", sf))
+    o.append(seal(sx + F * 0.74, yy + 20, F * 0.46, ["润", "泽", "摹", "本"], "bai", sf))
     o.append(note(W, H, f"手卷 · {len(cols)}行 · 行微右倾 · 朱白二印"))
     o.append("</svg>")
     return "".join(o), W, H
@@ -222,7 +236,7 @@ def heng(p):
 def shan(p):
     """扇面：上弧展开，字沿半径由外向内心落，随列旋转"""
     cols = pack(p["lines"], p.get("per", 7))
-    n = len(cols); F = p["size"]
+    n = len(cols); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz")
     R, rin, span = 566.0, 208.0, 62.0
     W, H = 1250, 812
     cx, cy = W / 2.0, H - 84
@@ -254,13 +268,13 @@ def shan(p):
             if r < rin + 12:
                 break
             o.append(char(ch, cx + ux * r + rnd.uniform(-1.6, 1.6), cy + uy * r + rnd.uniform(-1.6, 1.6),
-                          F * rnd.uniform(0.97, 1.03), rot=a_deg, op=rnd.uniform(0.9, 1.0)))
+                          F * rnd.uniform(0.97, 1.03), rot=a_deg, op=rnd.uniform(0.9, 1.0), font=fz))
     # 题与款落在扇心
     for i, ch in enumerate(p["title"]):
-        o.append(char(ch, cx - 166, cy - 44 + i * F * 0.44, F * 0.42, op=0.9))
+        o.append(char(ch, cx - 166, cy - 44 + i * F * 0.44, F * 0.42, op=0.9, font=sf))
     o.append(f'<text x="{cx-74}" y="{cy-26}" font-size="{F*0.30:.1f}" fill="{INK}" '
              f'font-family="Songti SC,serif" opacity="0.9">{esc(p["sub"])}　{esc(p["year"])}</text>')
-    o.append(seal(cx + 128, cy - 64, F * 0.54, ["毛", "诗", "证", "境"], "zhu"))
+    o.append(seal(cx + 128, cy - 64, F * 0.54, ["毛", "诗", "证", "境"], "zhu", sf))
     o.append(note(W, H, f"扇面 · {n}股 · 随半径落字 · 界格为折痕"))
     o.append("</svg>")
     return "".join(o), W, H
@@ -268,7 +282,7 @@ def shan(p):
 
 def ce(p):
     """册页：小字密行，乌丝横栏，题在右上，落款左下，朱文印"""
-    lines = p["lines"]; F = p["size"]; step = F * 1.0; colw = F * 1.16
+    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.0; colw = F * 1.16
     per = p.get("per", 9)
     cols = pack(lines, per)
     mx, my = 112, 104
@@ -285,10 +299,10 @@ def ce(p):
         x = W - mx - F * 1.25 - c * colw
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.2, 1.2), y0 + i * step + rnd.uniform(-1.2, 1.2),
-                          F * rnd.uniform(0.98, 1.03), op=rnd.uniform(0.88, 1.0)))
+                          F * rnd.uniform(0.98, 1.03), op=rnd.uniform(0.88, 1.0), font=fz))
     o.append(f'<text x="{W-mx-F*1.25}" y="{my-F*0.30:.1f}" font-size="{F*0.44:.1f}" text-anchor="end" '
              f'fill="{INK}" font-family="Songti SC,serif" opacity="0.92">{esc(p["title"]+"·"+p["sub"])}</text>')
-    o.append(sign_block(p, mx + F * 0.85, H - 56 - sign_tall(p, F), F, "zhu2"))
+    o.append(sign_block(p, mx + F * 0.85, H - 56 - sign_tall(p, F), F, "zhu2", font=sf, sfont=sf))
     o.append(note(W, H, f"册页 · {len(cols)}行 · 乌丝横栏"))
     o.append("</svg>")
     return "".join(o), W, H
@@ -298,18 +312,24 @@ METHOD = {"tiao": tiao, "dou": dou, "heng": heng, "shan": shan, "ce": ce}
 
 POEMS = [
     dict(slug="gai-shi", style="tiao", title="七绝", sub="改诗赠父亲", year="一九一零年秋",
-         size=78, seed=1910,
+         size=78, seed=1910, fz="long", sfz="msz",
          lines=["孩儿立志出乡关", "学不成名誓不还", "埋骨何须桑梓地", "人生无处不青山"]),
     dict(slug="changsha", style="heng", title="沁园春", sub="长沙", year="一九二五年秋",
-         size=62, per=11, seed=1925,
+         size=62, per=11, seed=1925, fz="zhi", sfz="msz",
          lines=["独立寒秋", "湘江北去", "橘子洲头", "看万山红遍", "层林尽染", "漫江碧透", "百舸争流",
                 "鹰击长空", "鱼翔浅底", "万类霜天竞自由", "怅寥廓", "问苍茫大地", "谁主沉浮",
                 "携来百侣曾游", "忆往昔峥嵘岁月稠", "恰同学少年", "风华正茂", "书生意气", "挥斥方遒",
                 "指点江山", "激扬文字", "粪土当年万户侯", "曾记否", "到中流击水", "浪遏飞舟"]),
     dict(slug="loushanguan", style="shan", title="忆秦娥", sub="娄山关", year="一九三五年二月",
-         size=48, per=7, seed=1935,
+         size=48, per=7, seed=1935, fz="msz", sfz="zhi",
          lines=["西风烈", "长空雁叫霜晨月", "霜晨月", "马蹄声碎", "喇叭声咽", "雄关漫道真如铁",
                 "而今迈步从头越", "从头越", "苍山如海", "残阳如血"]),
+    dict(slug="bieyou", style="dou", title="贺新郎", sub="别友", year="一九二三年冬",
+         size=58, per=14, seed=1923, fz="mao", sfz="long",
+         lines=["挥手从兹去", "更那堪凄然相向", "苦情重诉", "眼角眉梢都似恨", "热泪欲零还住",
+                "知误会前番书语", "过眼滔滔云共雾", "算人间知己吾和汝", "人有病天知否",
+                "今朝霜重东门路", "照横塘半天残月", "凄清如许", "汽笛一声肠已断", "从此天涯孤旅",
+                "凭割断愁丝恨缕", "要似昆仑崩绝壁", "又恰像台风扫寰宇", "重比翼和云翥"]),
 ]
 
 
