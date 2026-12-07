@@ -164,7 +164,7 @@ def note(W, H, extra, p=None):
 
 def tiao(p):
     """条幅：窄长三列（或按 pre 预分列），字大，无界格，列头参差，落款左下"""
-    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.12; colw = F * 1.54
+    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * p.get("st", 1.12); colw = F * p.get("cw", 1.54)
     cols = p.get("pre") or pack(lines, p.get("per") or max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1))
     cols = [[ch for ch in c] if isinstance(c, str) else list(c) for c in cols]
     per = max(len(c) for c in cols)
@@ -442,6 +442,11 @@ POEMS = [
          size=50, per=7, cr=1.5, seed=1949, fz="xw", sfz="long",
          lines=["饮茶粤海未能忘", "索句渝州叶正黄", "三十一年还旧国", "落花时节读华章",
                 "牢骚太盛防肠断", "风物长宜放眼量", "莫道昆明池水浅", "观鱼胜过富春江"]),
+    dict(slug="huanxisha", style="tiao", title="浣溪沙", sub="和柳亚子先生", year="一九五零年十月",
+         size=54, seed=1950, st=1.62, cw=2.55, fz="mao", sfz="xw",
+         pre=["长夜难明赤县天百年魔怪舞翩跹",
+              "人民五亿不团圆一唱雄鸡天下白",
+              "万方乐奏有于阗诗人兴会更无前"]),
 ]
 
 
