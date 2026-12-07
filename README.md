@@ -44,4 +44,5 @@
 卷四开篇（长征段），下一章接《忆秦娥·娄山关》之外的长征诸题。
 
 **正文解读不用表格**（v0.19.0 起）：逐句注改「一句一读」，一句一段；境诗对照改分行；生字改分行小字。已在全书十八篇回改完毕。
-**附编五种（v0.49.0）**：`docs/fu1-xiniankao.html` 系年考、`fu2-tuoming.html` 托名误系辨、`fu3-gaizi.html` 改字台账、`fu4-sanyi.html` 未收散佚存目、`fu5-shifa.html` 诗法与词牌小识。
+**附编六种（v0.49.0—v0.50.0）**：`docs/fu1-xiniankao.html` 系年考、`fu2-tuoming.html` 托名误系辨、`fu3-gaizi.html` 改字台账、`fu4-sanyi.html` 未收散佚存目、`fu5-shifa.html` 诗法与词牌小识。
+**附编之六（v0.50.0）**：`docs/fu6-guangmu.html` 广目系年——宽口径一一〇项，按年随地归位，每项标「正编／真·未收／存目／待考」四栏归属。
