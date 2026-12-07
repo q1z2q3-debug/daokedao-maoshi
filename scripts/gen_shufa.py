@@ -196,11 +196,11 @@ def tiao(p):
 
 def dou(p):
     """斗方：正方，乌丝栏界格，列齐，落款左列，白文印"""
-    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.10; colw = F * p.get("cr", 1.45)
-    per = p.get("per", 10)
-    cols = pack(lines, per)
+    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.10; colw = F * p.get("cr", 1.45)
+    cols = p.get("pre") or pack(lines, p.get("per", 10))
+    per = max(len(c) for c in cols)
     mx, my = 108, 114
-    W = int(mx * 2 + len(cols) * colw + F * 1.9)
+    W = int(mx * 2 + len(cols) * colw + F * 2.3)
     H = int(my * 2 + per * step + F * 1.8)
     rnd = random.Random(p["seed"] + 7)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
@@ -216,7 +216,7 @@ def dou(p):
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.6, 1.6), y0 + i * step + rnd.uniform(-1.6, 1.6),
                           F * rnd.uniform(0.98, 1.02), op=rnd.uniform(0.9, 1.0), font=fz))
-    o.append(title_block(p, W - mx + F * 0.10, my + F * 0.5, F * 0.94, font=sf))
+    o.append(title_block(p, W - mx + F * 0.04, my + F * 0.5, F * 0.78, font=sf))
     o.append(sign_block(p, mx + F * 0.2, H - 52 - sign_tall(p, F), F, "bai", font=sf, sfont=sf))
     o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印" + (" · 草书连省，辨字以上方正文为准" if p.get("fz") == "mao" else ""), p))
     o.append("</svg>")
@@ -379,6 +379,10 @@ POEMS = [
          size=56, seed=7060, fz="msz", sfz="mao",
          pre=["六月天兵征腐恶万丈长缨要把鲲鹏缚", "赣水那边红一角偏师借重黄公略",
               "百万工农齐踊跃席卷江西直捣湘和鄂", "国际悲歌歌一曲狂飙为我从天落"]),
+    dict(slug="wei1", style="dou", title="渔家傲", sub="反第一次大围剿", year="一九三一年春",
+         size=50, seed=1931, fz="xw", sfz="long",
+         pre=["万木霜天红烂漫", "天兵怒气冲霄汉", "雾满龙冈千嶂暗齐声唤", "前头捉了张辉瓒",
+              "二十万军重入赣", "风烟滚滚来天半", "唤起工农千百万同心干", "不周山下红旗乱"]),
 ]
 
 
