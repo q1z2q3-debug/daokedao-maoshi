@@ -163,15 +163,16 @@ def note(W, H, extra, p=None):
 # ---------------- 五种章法 ----------------
 
 def tiao(p):
-    """条幅：窄长三列，字大，无界格，列头参差，落款左下"""
-    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.12; colw = F * 1.54
-    per = p.get("per") or max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1)
-    cols = pack(lines, per)
+    """条幅：窄长三列（或按 pre 预分列），字大，无界格，列头参差，落款左下"""
+    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.12; colw = F * 1.54
+    cols = p.get("pre") or pack(lines, p.get("per") or max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1))
+    per = max(len(c) for c in cols)
     W = int(150 + (len(cols) + 1) * colw + 40)
-    H = int(140 + per * step + F * 0.9)
+    H = int(140 + per * step + F * 0.9) + 30
     rnd = random.Random(p["seed"])
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         frame(W, H, PAPERS[0], "单框")]
+         f'<rect width="{W}" height="{H}" fill="{PAPERS[0]}"/>',
+         f'<rect x="40" y="46" width="{W-80}" height="{H-106}" fill="none" stroke="#CDC3AF" stroke-width="1"/>']
     y0 = 118 + F * 0.9
     for c, seg in enumerate(cols):
         x = 120 + (len(cols) - 1 - c) * colw + F * 0.7
@@ -180,8 +181,15 @@ def tiao(p):
             o.append(char(ch, x + rnd.uniform(-2.2, 2.2), top + i * step + rnd.uniform(-2.6, 2.6),
                           F * rnd.uniform(0.96, 1.05), op=rnd.uniform(0.87, 1.0), font=fz))
     o.append(title_block(p, W - 108, 92, F * 0.86, font=sf))
-    o.append(sign_block(p, 92, H - 60 - sign_tall(p, F), F, font=sf, sfont=sf))
-    o.append(note(W, H, f"条幅 · {len(cols)}行 · 无界格 · 列头参差", p))
+    o.append(sign_block(p, 92, H - 112 - sign_tall(p, F), F, font=sf, sfont=sf))
+    fs = min(13.0, W / 50.0)
+    f1 = NAME.get(fz, "马善政毛笔楷"); f2 = NAME.get(sf, "马善政毛笔楷")
+    o.append(f'<text x="{W-46}" y="{H-52}" font-size="{fs:.1f}" text-anchor="end" fill="{GREY}" '
+             f'font-family="Songti SC,Noto Serif CJK SC,serif">正文{f1}、落款{f2}（SIL OFL）</text>')
+    o.append(f'<text x="{W-46}" y="{H-35}" font-size="{fs:.1f}" text-anchor="end" fill="{GREY}" '
+             f'font-family="Songti SC,Noto Serif CJK SC,serif">摹毛体笔意，为摹写示意，非手迹影印</text>')
+    o.append(f'<text x="{W-46}" y="{H-18}" font-size="{fs*0.92:.1f}" text-anchor="end" fill="{GREY}" '
+             f'font-family="Songti SC,Noto Serif CJK SC,serif">润泽说 道可道之毛诗证境 · 条幅 {len(cols)}行 · 无界格</text>')
     o.append("</svg>")
     return "".join(o), W, H
 
@@ -367,6 +375,10 @@ POEMS = [
          year="一九三零年二月", size=54, per=8, seed=1302, fz="long", sfz="msz",
          lines=["漫天皆白", "雪里行军情更迫", "头上高山", "风卷红旗过大关",
                 "此行何去", "赣江风雪迷漫处", "命令昨颁", "十万工农下吉安"]),
+    dict(slug="tingzhou", style="tiao", title="蝶恋花", sub="从汀州向长沙", year="一九三零年七月",
+         size=56, seed=7060, fz="msz", sfz="mao",
+         pre=["六月天兵征腐恶万丈长缨要把鲲鹏缚", "赣水那边红一角偏师借重黄公略",
+              "百万工农齐踊跃席卷江西直捣湘和鄂", "国际悲歌歌一曲狂飙为我从天落"]),
 ]
 
 
