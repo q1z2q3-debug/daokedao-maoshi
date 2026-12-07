@@ -217,7 +217,7 @@ def dou(p):
 
 def heng(p):
     """手卷：横幅，行十一，整行微右倾，无界格，题在右端，落款左端横排双印"""
-    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.08; colw = F * 1.36
+    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.08; colw = F * p.get("cr", 1.36)
     per = p.get("per", 11)
     cols = pack(lines, per)
     top = 92
@@ -232,7 +232,7 @@ def heng(p):
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.4, 1.4) - i * 1.7, y0 + i * step + rnd.uniform(-1.4, 1.4),
                           F * rnd.uniform(0.975, 1.02), rot=rnd.uniform(-0.7, 0.7), op=rnd.uniform(0.9, 1.0), font=fz))
-    o.append(title_block(p, W - 74 - F * 0.80, top + F * 0.70, F * 0.80, font=sf))
+    o.append(title_block(p, W - 58 - F * 0.78, top + F * 0.70, F * 0.66, font=sf))
     sx, yy = 92, H - 132
     for k, ch in enumerate(p["year"]):
         o.append(char(ch, sx + k * F * 0.42, yy, F * 0.34, op=0.9))
@@ -354,6 +354,10 @@ POEMS = [
          size=60, per=8, seed=1929, fz="long", sfz="mao",
          lines=["风云突变", "军阀重开战", "洒向人间都是怨", "一枕黄粱再现",
                 "红旗跃过汀江", "直下龙岩上杭", "收拾金瓯一片", "分田分地真忙"]),
+    dict(slug="chongyang", style="heng", title="采桑子", sub="重阳", year="一九二九年十月",
+         size=54, per=7, cr=1.72, seed=1029, fz="msz", sfz="zhi",
+         lines=["人生易老天难老", "岁岁重阳", "今又重阳", "战地黄花分外香",
+                "一年一度秋风劲", "不似春光", "胜似春光", "寥廓江天万里霜"]),
 ]
 
 
