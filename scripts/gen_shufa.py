@@ -224,10 +224,10 @@ def dou(p):
 
 
 def heng(p):
-    """手卷：横幅，行十一，整行微右倾，无界格，题在右端，落款左端横排双印"""
-    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.08; colw = F * p.get("cr", 1.36)
-    per = p.get("per", 11)
-    cols = pack(lines, per)
+    """手卷：横幅，整行微右倾，无界格，题在右端，落款左端横排双印"""
+    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.08; colw = F * p.get("cr", 1.36)
+    cols = p.get("pre") or pack(lines, p.get("per", 11))
+    per = max(len(c) for c in cols)
     top = 92
     W = int(110 + (len(cols) + 1) * colw + F * 0.9)
     H = int(top + per * step + 158)
@@ -383,6 +383,10 @@ POEMS = [
          size=50, seed=1931, fz="xw", sfz="long",
          pre=["万木霜天红烂漫", "天兵怒气冲霄汉", "雾满龙冈千嶂暗齐声唤", "前头捉了张辉瓒",
               "二十万军重入赣", "风烟滚滚来天半", "唤起工农千百万同心干", "不周山下红旗乱"]),
+    dict(slug="wei2", style="heng", title="渔家傲", sub="反第二次大围剿", year="一九三一年夏",
+         size=50, cr=1.86, seed=1932, fz="zhi", sfz="xw",
+         pre=["白云山头云欲立", "白云山下呼声急", "枯木朽株齐努力", "枪林逼飞将军自重霄入",
+              "七百里驱十五日", "赣水苍茫闽山碧", "横扫千军如卷席", "有人泣为营步步嗟何及"]),
 ]
 
 
