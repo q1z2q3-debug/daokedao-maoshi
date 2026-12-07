@@ -1,164 +1,324 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成毛诗证境·书法幅 SVG（自包含：字体子集 base64 内嵌，零外链）
+"""毛诗证境·书法幅生成器 v2（章法多样，不重复）
 
-字取 Google Fonts 之 Ma Shan Zheng（马善政毛笔楷，OFL），竖排右起、系年落款、朱印。
-诚实标注：为摹写，非手迹影印。
+五种章法：条幅 tiao / 斗方 dou / 手卷 heng / 扇面 shan / 册页 ce
+字库 Ma Shan Zheng（马善政毛笔楷，SIL OFL）→ fontTools 转轮廓路径 → 单文件自包含、零外链
+每幅的形制、界格、落款位置、印（朱文/白文）按种子定，不与邻章重样。
+一律标「摹写示意，非手迹影印」。
 """
 import math, os, random
+
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.misc.transform import Transform
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, "assets/fonts/MaShanZheng.ttf")
 FONT_OBJ = TTFont(FONT)
 OUT = os.path.join(ROOT, "docs/shufa")
 
-PAPER = "#F6F2E8"
+CACHE = {}
+PAPERS = ["#F6F2E8", "#F4EFE3", "#F7F4EC", "#F3ECDF"]
 INK = "#1B1A18"
 RED = "#9A3F31"
+GREY = "#6B6357"
 
-POEMS = [
-    dict(slug="gai-shi", title="七绝", sub="改诗赠父亲", year="一九一零年秋", size=104, seed=1910,
-         per=7, lines=["孩儿立志出乡关", "学不成名誓不还", "埋骨何须桑梓地", "人生无处不青山"]),
-    dict(slug="changsha", title="沁园春", sub="长沙", year="一九二五年秋", size=70, seed=1925,
-         per=10, lines=["独立寒秋", "湘江北去", "橘子洲头", "看万山红遍", "层林尽染", "漫江碧透", "百舸争流",
-                "鹰击长空", "鱼翔浅底", "万类霜天竞自由", "怅寥廓", "问苍茫大地", "谁主沉浮",
-                "携来百侣曾游", "忆往昔峥嵘岁月稠", "恰同学少年", "风华正茂", "书生意气", "挥斥方遒",
-                "指点江山", "激扬文字", "粪土当年万户侯", "曾记否", "到中流击水", "浪遏飞舟"]),
-    dict(slug="loushanguan", title="忆秦娥", sub="娄山关", year="一九三五年二月", size=84, seed=1935,
-         per=8, lines=["西风烈", "长空雁叫霜晨月", "霜晨月", "马蹄声碎", "喇叭声咽", "雄关漫道真如铁",
-                "而今迈步从头越", "从头越", "苍山如海", "残阳如血"]),
-]
+
+def gly(ch):
+    if ch not in CACHE:
+        gs = FONT_OBJ.getGlyphSet()
+        nm = FONT_OBJ.getBestCmap().get(ord(ch))
+        if not nm:
+            CACHE[ch] = None
+        else:
+            pen = SVGPathPen(gs)
+            gs[nm].draw(pen)
+            CACHE[ch] = pen.getCommands()
+    return CACHE[ch]
+
+
+def char(ch, x, y, size, rot=0.0, ink=INK, op=1.0):
+    d = gly(ch)
+    if not d:
+        return ""
+    k = size / 1000.0
+    if rot:
+        return ('<path d="%s" transform="rotate(%.3f %.2f %.2f) translate(%.2f %.2f) scale(%.4f %.4f)"'
+                ' fill="%s" opacity="%.2f"/>' % (d, rot, x, y, x, y, k, -k, ink, op))
+    return ('<path d="%s" transform="translate(%.2f %.2f) scale(%.4f %.4f)" fill="%s" opacity="%.2f"/>'
+            % (d, x, y, k, -k, ink, op))
+
+
+def seal(x, y, s, quad, kind="zhu"):
+    o = []
+    if kind == "bai":
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity="0.88"/>'
+                 % (x, y, s, s, RED))
+    else:
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="%s" stroke-width="2.2"/>'
+                 % (x, y, s, s, RED))
+    cell = s / 2.0
+    sz = s * 0.40
+    fg = "#F6F2E8" if kind == "bai" else RED
+    for i, chin in enumerate(quad):
+        cx = x + cell * (i % 2) + cell / 2
+        cy = y + cell * (i // 2) + cell / 2
+        o.append(char(chin, cx - sz / 2, cy + sz * 0.34, sz, ink=fg, op=1.0))
+    return "".join(o)
 
 
 def pack(lines, per):
     cols, cur = [], ""
     for ln in lines:
-        if cur and len(cur) + len(ln) > per:
-            cols.append(cur); cur = ""
         if len(ln) > per:
+            if cur:
+                cols.append(cur); cur = ""
             for i in range(0, len(ln), per):
                 cols.append(ln[i:i + per])
             continue
+        if cur and len(cur) + len(ln) > per:
+            cols.append(cur); cur = ""
         cur += ln
     if cur:
         cols.append(cur)
     return cols
 
 
-GLYPH_CACHE = {}
-
-
-def gly(ch):
-    """返回字形的 SVG path 数据（1000 upem，基线在 0）。"""
-    if ch in GLYPH_CACHE:
-        return GLYPH_CACHE[ch]
-    gs = FONT_OBJ.getGlyphSet()
-    name = FONT_OBJ.getBestCmap().get(ord(ch))
-    if not name:
-        GLYPH_CACHE[ch] = None
-        return None
-    pen = SVGPathPen(gs)
-    gs[name].draw(pen)
-    GLYPH_CACHE[ch] = pen.getCommands()
-    return GLYPH_CACHE[ch]
-
-
-def char_path(ch, x, y, size, ink=INK, op=1.0):
-    """在 (x,y) 处放一个字（y 为基线），size 为字号像素。"""
-    d = gly(ch)
-    if not d:
-        return ""
-    k = size / 1000.0
-    return ('<path d="%s" transform="matrix(%.3f 0 0 %.3f %.2f %.2f)" fill="%s" opacity="%.2f"/>'
-            % (d, k, -k, x, y, ink, op))
-
-
 def esc(s):
-    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def build(p):
-    coltext = pack(p["lines"], p.get("per", 8))
-    ncols = len(coltext)
-    per = max(len(c) for c in coltext)
-    F = p["size"]
-    step = F * 1.06
-    colw = F * 1.42
-    rnd = random.Random(p["seed"])
-
-    mx, my = 108, 122      # 边
-    title_w = F * 0.95
-    sign_w = F * 1.15
-    W = int(mx * 2 + ncols * colw + title_w + sign_w)
-    H = int(my * 2 + per * step + F * 1.5)
-
-    out = []
-    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(p["title"]+"·"+p["sub"])} 书法幅">')
-    # 纸
-    out.append(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
-    out.append(f'<rect x="{mx-42}" y="{my-56}" width="{W-2*(mx-42)}" height="{H-2*(my-56)}" fill="none" stroke="#C9BFAB" stroke-width="1"/>')
-    out.append(f'<rect x="{mx-36}" y="{my-50}" width="{W-2*(mx-36)}" height="{H-2*(my-50)}" fill="none" stroke="#D9D0BE" stroke-width="0.6"/>')
-
-    y0 = my + F * 0.98
-
-    # 题：右上，小字竖排
-    tx = W - mx - title_w * 0.55
+def title_block(p, x, y, F, size=0.56):
+    o = []
     for i, ch in enumerate(p["title"]):
-        out.append(char_path(ch, tx, y0 + i * F * 0.62, F * 0.56, op=0.95))
-
-    # 副题：题下小字
-    ty = y0 + len(p["title"]) * F * 0.62 + F * 0.50
+        o.append(char(ch, x, y + i * F * 0.60, F * size, op=0.95))
+    ty = y + len(p["title"]) * F * 0.60 + F * 0.42
     for i, ch in enumerate(p["sub"]):
-        out.append(char_path(ch, tx + F * 0.06, ty + i * F * 0.50, F * 0.40, op=0.92))
+        o.append(char(ch, x + F * 0.05, ty + i * F * 0.46, F * 0.36, op=0.9))
+    return "".join(o)
 
-    # 正文：右起竖排
-    for c, seg in enumerate(coltext):
-        x = W - mx - title_w - colw * 0.6 - c * colw
-        for i, ch in enumerate(seg):
-            yy = y0 + i * step
-            jx = rnd.uniform(-1.6, 1.6)
-            jy = rnd.uniform(-2.2, 2.2)
-            fs = F * rnd.uniform(0.975, 1.03)
-            out.append(char_path(ch, x + jx, yy + jy, fs, op=rnd.uniform(0.90, 1.0)))
 
-    # 落款：最左，系年 + 朱印
-    sx = mx + sign_w * 0.35
-    yy = my + F * 1.0
+def sign_tall(p, F):
+    """落款总高（系年竖排 + 印）"""
+    return len(p["year"]) * F * 0.44 + F * 0.22 + F * 0.74
+
+
+def sign_block(p, x, y, F, kind="zhu2"):
+    o = []
+    yy = y
     for ch in p["year"]:
-        out.append(char_path(ch, sx, yy, F * 0.40, op=0.92))
-        yy += F * 0.46
+        o.append(char(ch, x, yy, F * 0.38, op=0.9))
+        yy += F * 0.44
+    if kind == "zhu2":
+        o.append(seal(x - F * 0.06, yy + F * 0.18, F * 0.70, ["毛", "诗", "证", "境"], "zhu"))
+    else:
+        o.append(seal(x - F * 0.06, yy + F * 0.18, F * 0.60, ["证", "境", "毛", "诗"], "bai"))
+    return "".join(o)
 
-    sy = yy + F * 0.30
-    ss = F * 0.90
-    out.append(f'<g stroke="{RED}" fill="none" stroke-width="2.2"><rect x="{sx-ss*0.22:.1f}" y="{sy:.1f}" width="{ss:.1f}" height="{ss:.1f}"/></g>')
-    quad = ["毛", "诗", "证", "境"]
-    k = ss / 2
-    sz = F * 0.27
-    for i, ch in enumerate(quad):
-        cx = sx - ss * 0.22 + k * (i % 2) + k * 0.5
-        cy = sy + k * (i // 2) + k * 0.5
-        out.append(char_path(ch, cx - sz * 0.5, cy + sz * 0.33, sz, ink=RED, op=1.0))
 
-    # 说明：底右
-    note = "字取马善政毛笔楷（OFL），加右倾行气摹毛体笔意；为摹写示意，非手迹影印。"
-    out.append(f'<text x="{W-mx}" y="{H-46}" font-size="15" text-anchor="end" fill="#6B6357" font-family="Songti SC,Noto Serif CJK SC,serif">{esc(note)}</text>')
-    out.append(f'<text x="{W-mx}" y="{H-26}" font-size="13" text-anchor="end" fill="#6B6357" font-family="Songti SC,Noto Serif CJK SC,serif">润泽说 道可道之毛诗证境 · 书法幅 · 标点为读者所加，幅中不录</text>')
-    out.append("</svg>")
-    return "\n".join(out), W, H
+def frame(W, H, paper, style):
+    o = [f'<rect width="{W}" height="{H}" fill="{paper}"/>']
+    if style == "双框":
+        o.append(f'<rect x="46" y="52" width="{W-92}" height="{H-104}" fill="none" stroke="#C9BFAB" stroke-width="1"/>')
+        o.append(f'<rect x="53" y="59" width="{W-106}" height="{H-118}" fill="none" stroke="#DCD3C1" stroke-width="0.6"/>')
+    elif style == "单框":
+        o.append(f'<rect x="40" y="46" width="{W-80}" height="{H-92}" fill="none" stroke="#CDC3AF" stroke-width="1"/>')
+    elif style == "单体":
+        o.append(f'<rect x="46" y="44" width="{W-92}" height="{H-88}" fill="none" stroke="#D2C8B4" stroke-width="0.9"/>')
+    return "".join(o)
+
+
+def note(W, H, extra):
+    m1 = "字取马善政毛笔楷（OFL），摹毛体笔意；为摹写示意，非手迹影印。"
+    m2 = "润泽说 道可道之毛诗证境 · " + extra
+    return (f'<text x="{W-58}" y="{H-44}" font-size="14.5" text-anchor="end" fill="{GREY}" '
+            f'font-family="Songti SC,Noto Serif CJK SC,serif">{esc(m1)}</text>'
+            f'<text x="{W-58}" y="{H-24}" font-size="12.5" text-anchor="end" fill="{GREY}" '
+            f'font-family="Songti SC,Noto Serif CJK SC,serif">{esc(m2)}</text>')
+
+
+# ---------------- 五种章法 ----------------
+
+def tiao(p):
+    """条幅：窄长三列，字大，无界格，列头参差，落款左下"""
+    lines = p["lines"]; F = p["size"]; step = F * 1.12; colw = F * 1.54
+    per = max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1)
+    cols = pack(lines, per)
+    W = int(150 + (len(cols) + 1) * colw + 40)
+    H = int(140 + per * step + F * 0.9)
+    rnd = random.Random(p["seed"])
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+         frame(W, H, PAPERS[0], "单框")]
+    y0 = 118 + F * 0.9
+    for c, seg in enumerate(cols):
+        x = 120 + (len(cols) - 1 - c) * colw + F * 0.7
+        top = y0 + rnd.uniform(-10, 10)
+        for i, ch in enumerate(seg):
+            o.append(char(ch, x + rnd.uniform(-2.2, 2.2), top + i * step + rnd.uniform(-2.6, 2.6),
+                          F * rnd.uniform(0.96, 1.05), op=rnd.uniform(0.87, 1.0)))
+    o.append(title_block(p, W - 108, 92, F * 0.86))
+    o.append(sign_block(p, 92, H - 60 - sign_tall(p, F), F))
+    o.append(note(W, H, f"条幅 · {len(cols)}行 · 无界格 · 列头参差"))
+    o.append("</svg>")
+    return "".join(o), W, H
+
+
+def dou(p):
+    """斗方：正方，乌丝栏界格，列齐，落款左列，白文印"""
+    lines = p["lines"]; F = p["size"]; step = F * 1.10; colw = F * 1.32
+    per = p.get("per", 10)
+    cols = pack(lines, per)
+    mx, my = 108, 114
+    W = int(mx * 2 + len(cols) * colw + F * 1.9)
+    H = int(my * 2 + per * step + F * 1.8)
+    rnd = random.Random(p["seed"] + 7)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+         frame(W, H, PAPERS[1], "无")]
+    for c in range(len(cols) + 1):
+        x = W - mx + F * 0.55 - c * colw
+        o.append(f'<line x1="{x:.1f}" y1="{my-12}" x2="{x:.1f}" y2="{my+per*step:.1f}" stroke="#D8CFBC" stroke-width="0.8"/>')
+    o.append(f'<line x1="{mx-F*0.4:.1f}" y1="{my-12}" x2="{W-mx+F*0.55:.1f}" y2="{my-12}" stroke="#D8CFBC" stroke-width="0.8"/>')
+    y0 = my + F * 0.92
+    for c, seg in enumerate(cols):
+        x = W - mx - F * 0.85 - c * colw
+        for i, ch in enumerate(seg):
+            o.append(char(ch, x + rnd.uniform(-1.6, 1.6), y0 + i * step + rnd.uniform(-1.6, 1.6),
+                          F * rnd.uniform(0.98, 1.02), op=rnd.uniform(0.9, 1.0)))
+    o.append(title_block(p, W - mx + F * 0.10, my + F * 0.5, F * 0.94))
+    o.append(sign_block(p, mx + F * 0.2, H - 52 - sign_tall(p, F), F, "bai"))
+    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印"))
+    o.append("</svg>")
+    return "".join(o), W, H
+
+
+def heng(p):
+    """手卷：横幅，行十一，整行微右倾，无界格，题在右端，落款左端横排双印"""
+    lines = p["lines"]; F = p["size"]; step = F * 1.08; colw = F * 1.36
+    per = p.get("per", 11)
+    cols = pack(lines, per)
+    top = 92
+    W = int(110 + (len(cols) + 1) * colw + F * 0.9)
+    H = int(top + per * step + 158)
+    rnd = random.Random(p["seed"] + 11)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+         frame(W, H, PAPERS[2], "双框")]
+    y0 = top + F * 0.95
+    for c, seg in enumerate(cols):
+        x = W - 92 - F * 1.20 - c * colw
+        for i, ch in enumerate(seg):
+            o.append(char(ch, x + rnd.uniform(-1.4, 1.4) - i * 1.7, y0 + i * step + rnd.uniform(-1.4, 1.4),
+                          F * rnd.uniform(0.975, 1.02), rot=rnd.uniform(-0.7, 0.7), op=rnd.uniform(0.9, 1.0)))
+    o.append(title_block(p, W - 74 - F * 0.80, top + F * 0.70, F * 0.80))
+    sx, yy = 92, H - 132
+    for k, ch in enumerate(p["year"]):
+        o.append(char(ch, sx + k * F * 0.42, yy, F * 0.34, op=0.9))
+    o.append(seal(sx, yy + 20, F * 0.58, ["毛", "诗", "证", "境"], "zhu"))
+    o.append(seal(sx + F * 0.74, yy + 20, F * 0.46, ["润", "泽", "摹", "本"], "bai"))
+    o.append(note(W, H, f"手卷 · {len(cols)}行 · 行微右倾 · 朱白二印"))
+    o.append("</svg>")
+    return "".join(o), W, H
+
+
+def shan(p):
+    """扇面：上弧展开，字沿半径由外向内心落，随列旋转"""
+    cols = pack(p["lines"], p.get("per", 7))
+    n = len(cols); F = p["size"]
+    R, rin, span = 566.0, 208.0, 62.0
+    W, H = 1250, 812
+    cx, cy = W / 2.0, H - 84
+    rnd = random.Random(p["seed"] + 13)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+         f'<rect width="{W}" height="{H}" fill="{PAPERS[3]}"/>']
+    po, pi = [], []
+    for k in range(61):
+        a = math.radians(-span + 2 * span * k / 60)
+        po.append(f"{cx + R*math.sin(a):.1f} {cy - R*math.cos(a):.1f}")
+        pi.append(f"{cx + rin*math.sin(a):.1f} {cy - rin*math.cos(a):.1f}")
+    d = 'M ' + ' L '.join(pi) + ' L ' + ' L '.join(po[::-1]) + ' Z'
+    o.append(f'<path d="{d}" fill="#FBF7EE" stroke="#D3C8B2" stroke-width="1.2"/>')
+    for k in range(1, 12):
+        a = math.radians(-span + 2 * span * k / 12)
+        o.append(f'<line x1="{cx + rin*math.sin(a):.1f}" y1="{cy - rin*math.cos(a):.1f}" '
+                 f'x2="{cx + (R-8)*math.sin(a):.1f}" y2="{cy - (R-8)*math.cos(a):.1f}" '
+                 f'stroke="#E4DBC9" stroke-width="0.6"/>')
+    maxlen = max(len(c) for c in cols)
+    start = R - 30
+    stepr = min(F * 1.07, (start - (rin + 20)) / max(1, maxlen - 1))
+    gap = 2 * span / (n + 1)
+    for c, seg in enumerate(cols):
+        a_deg = span - gap * (c + 1)
+        a = math.radians(a_deg)
+        ux, uy = math.sin(a), -math.cos(a)
+        for i, ch in enumerate(seg):
+            r = start - i * stepr
+            if r < rin + 12:
+                break
+            o.append(char(ch, cx + ux * r + rnd.uniform(-1.6, 1.6), cy + uy * r + rnd.uniform(-1.6, 1.6),
+                          F * rnd.uniform(0.97, 1.03), rot=a_deg, op=rnd.uniform(0.9, 1.0)))
+    # 题与款落在扇心
+    for i, ch in enumerate(p["title"]):
+        o.append(char(ch, cx - 166, cy - 44 + i * F * 0.44, F * 0.42, op=0.9))
+    o.append(f'<text x="{cx-74}" y="{cy-26}" font-size="{F*0.30:.1f}" fill="{INK}" '
+             f'font-family="Songti SC,serif" opacity="0.9">{esc(p["sub"])}　{esc(p["year"])}</text>')
+    o.append(seal(cx + 128, cy - 64, F * 0.54, ["毛", "诗", "证", "境"], "zhu"))
+    o.append(note(W, H, f"扇面 · {n}股 · 随半径落字 · 界格为折痕"))
+    o.append("</svg>")
+    return "".join(o), W, H
+
+
+def ce(p):
+    """册页：小字密行，乌丝横栏，题在右上，落款左下，朱文印"""
+    lines = p["lines"]; F = p["size"]; step = F * 1.0; colw = F * 1.16
+    per = p.get("per", 9)
+    cols = pack(lines, per)
+    mx, my = 112, 104
+    W = int(mx * 2 + len(cols) * colw + F * 2.4)
+    H = int(my * 2 + per * step + F * 1.9)
+    rnd = random.Random(p["seed"] + 17)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+         frame(W, H, "#F5F0E4", "单体")]
+    for r in range(per + 1):
+        y = my + r * step
+        o.append(f'<line x1="{mx-14}" y1="{y:.1f}" x2="{W-mx+F*2.0:.1f}" y2="{y:.1f}" stroke="#DED5C2" stroke-width="0.7"/>')
+    y0 = my + F * 0.92
+    for c, seg in enumerate(cols):
+        x = W - mx - F * 1.25 - c * colw
+        for i, ch in enumerate(seg):
+            o.append(char(ch, x + rnd.uniform(-1.2, 1.2), y0 + i * step + rnd.uniform(-1.2, 1.2),
+                          F * rnd.uniform(0.98, 1.03), op=rnd.uniform(0.88, 1.0)))
+    o.append(f'<text x="{W-mx-F*1.25}" y="{my-F*0.30:.1f}" font-size="{F*0.44:.1f}" text-anchor="end" '
+             f'fill="{INK}" font-family="Songti SC,serif" opacity="0.92">{esc(p["title"]+"·"+p["sub"])}</text>')
+    o.append(sign_block(p, mx + F * 0.85, H - 56 - sign_tall(p, F), F, "zhu2"))
+    o.append(note(W, H, f"册页 · {len(cols)}行 · 乌丝横栏"))
+    o.append("</svg>")
+    return "".join(o), W, H
+
+
+METHOD = {"tiao": tiao, "dou": dou, "heng": heng, "shan": shan, "ce": ce}
+
+POEMS = [
+    dict(slug="gai-shi", style="tiao", title="七绝", sub="改诗赠父亲", year="一九一零年秋",
+         size=78, seed=1910,
+         lines=["孩儿立志出乡关", "学不成名誓不还", "埋骨何须桑梓地", "人生无处不青山"]),
+    dict(slug="changsha", style="heng", title="沁园春", sub="长沙", year="一九二五年秋",
+         size=62, per=11, seed=1925,
+         lines=["独立寒秋", "湘江北去", "橘子洲头", "看万山红遍", "层林尽染", "漫江碧透", "百舸争流",
+                "鹰击长空", "鱼翔浅底", "万类霜天竞自由", "怅寥廓", "问苍茫大地", "谁主沉浮",
+                "携来百侣曾游", "忆往昔峥嵘岁月稠", "恰同学少年", "风华正茂", "书生意气", "挥斥方遒",
+                "指点江山", "激扬文字", "粪土当年万户侯", "曾记否", "到中流击水", "浪遏飞舟"]),
+    dict(slug="loushanguan", style="shan", title="忆秦娥", sub="娄山关", year="一九三五年二月",
+         size=48, per=7, seed=1935,
+         lines=["西风烈", "长空雁叫霜晨月", "霜晨月", "马蹄声碎", "喇叭声咽", "雄关漫道真如铁",
+                "而今迈步从头越", "从头越", "苍山如海", "残阳如血"]),
+]
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     for p in POEMS:
-        svg, W, H = build(p)
-        path = os.path.join(OUT, p["slug"] + ".svg")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(svg)
-        print(f"{p['slug']}: {W}x{H}  {len(svg)//1024} KB")
+        svg, W, H = METHOD[p["style"]](p)
+        open(os.path.join(OUT, p["slug"] + ".svg"), "w", encoding="utf-8").write(svg)
+        print(f'{p["slug"]}: {p["style"]} {W}x{H} {len(svg)//1024}KB')
 
 
 if __name__ == "__main__":
