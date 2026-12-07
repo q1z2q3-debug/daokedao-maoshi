@@ -228,6 +228,7 @@ def heng(p):
     """手卷：横幅，整行微右倾，无界格，题在右端，落款左端横排双印"""
     lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.08; colw = F * p.get("cr", 1.36)
     cols = p.get("pre") or pack(lines, p.get("per", 11))
+    cols = [[ch for ch in c] if isinstance(c, str) else list(c) for c in cols]
     per = max(len(c) for c in cols)
     top = 92
     W = int(110 + (len(cols) + 1) * colw + F * 0.9)
@@ -427,6 +428,10 @@ POEMS = [
          pre=["壁上红旗飘落照西风漫卷孤城","保安人物一时新洞中开宴会",
               "招待出牢人纤笔一枝谁与似","三千毛瑟精兵阵图开向陇山东",
               "昨天文小姐今日武将军"]),
+    dict(slug="jiebao", style="heng", title="五律", sub="喜闻捷报", year="一九四七年中秋",
+         size=50, per=5, cr=1.72, seed=1947, fz="long", sfz="msz",
+         lines=["秋风度河上", "大野入苍穹", "佳令随人至", "明月傍云生",
+                "故里鸿音绝", "妻儿信未通", "满宇频翘望", "凯歌奏边城"]),
 ]
 
 
