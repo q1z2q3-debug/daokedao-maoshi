@@ -466,6 +466,9 @@ POEMS = [
          size=50, per=7, cr=1.55, seed=1959, fz="long", sfz="msz",
          lines=["一山飞峙大江边", "跃上葱茏四百旋", "冷眼向洋看世界", "热风吹雨洒江天",
                 "云横九派浮黄鹤", "浪下三吴起白烟", "陶令不知何处去", "桃花源里可耕田"]),
+    dict(slug="nvminbing", style="shan", title="七绝", sub="为女民兵题照", year="一九六一年二月",
+         size=47, per=7, span=33, pad=74, seed=1961, fz="zhi", sfz="xw",
+         lines=["飒爽英姿五尺枪", "曙光初照演兵场", "中华儿女多奇志", "不爱红装爱武装"]),
 ]
 
 
