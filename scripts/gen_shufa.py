@@ -165,7 +165,7 @@ def note(W, H, extra, p=None):
 def tiao(p):
     """条幅：窄长三列，字大，无界格，列头参差，落款左下"""
     lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.12; colw = F * 1.54
-    per = max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1)
+    per = p.get("per") or max(9, math.ceil(sum(len(l) for l in lines) / 3) + 1)
     cols = pack(lines, per)
     W = int(150 + (len(cols) + 1) * colw + 40)
     H = int(140 + per * step + F * 0.9)
@@ -346,6 +346,10 @@ POEMS = [
          size=52, per=9, seed=1927, fz="xw", sfz="zhi",
          lines=["军叫工农革命", "旗号镰刀斧头", "修铜一带不停留", "便要平浏直进",
                 "地主重重压迫", "农民个个同仇", "秋收时节暮云愁", "霹雳一声暴动"]),
+    dict(slug="jinggangshan", style="tiao", title="西江月", sub="井冈山", year="一九二八年秋",
+         size=72, per=13, seed=1928, fz="zhi", sfz="xw",
+         lines=["山下旌旗在望", "山头鼓角相闻", "敌军围困万千重", "我自岿然不动",
+                "早已森严壁垒", "更加众志成城", "黄洋界上炮声隆", "报道敌军宵遁"]),
 ]
 
 
