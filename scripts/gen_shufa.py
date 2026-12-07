@@ -276,7 +276,7 @@ def shan(p):
                  f'x2="{cx + (R-8)*math.sin(a):.1f}" y2="{cy - (R-8)*math.cos(a):.1f}" '
                  f'stroke="#E4DBC9" stroke-width="0.6"/>')
     maxlen = max(len(c) for c in cols)
-    start = R - 48
+    start = R - p.get("pad", 48)
     stepr = min(F * 1.07, (start - (rin + 20)) / max(1, maxlen - 1))
     gap = 2 * span / (n + 1)
     for c, seg in enumerate(cols):
@@ -290,11 +290,12 @@ def shan(p):
             o.append(char(ch, cx + ux * r - F * 0.5 + rnd.uniform(-1.6, 1.6), cy + uy * r + F * 0.5 + rnd.uniform(-1.6, 1.6),
                           F * rnd.uniform(0.97, 1.03), rot=a_deg, op=rnd.uniform(0.9, 1.0), font=fz))
     # 题与款移出扇心：扇面环带内不落题，题款横排于扇外下方，朱印在最右
-    o.append(f'<text x="72" y="{H-40}" font-size="19" fill="{INK}" '
+    o.append(f'<text x="72" y="{H-40}" font-size="17" fill="{INK}" '
              f'font-family="Songti SC,serif" letter-spacing="3">{esc(p["title"])}·{esc(p["sub"])}</text>')
-    o.append(f'<text x="232" y="{H-40}" font-size="15" fill="{GREY}" '
+    tw = len((p["title"] + "·" + p["sub"])) * 20 + 10
+    o.append(f'<text x="{72 + tw}" y="{H-40}" font-size="15" fill="{GREY}" '
              f'font-family="Songti SC,serif" letter-spacing="2">{esc(p["year"])}</text>')
-    o.append(seal(360, H - 62, 24, ["毛", "诗", "证", "境"], "zhu", sf))
+    o.append(seal(72 + tw + len(p["year"]) * 17 + 22, H - 62, 24, ["毛", "诗", "证", "境"], "zhu", sf))
     o.append(note(W, H, f"扇面 · {n}股 · 随半径落字 · 界格为折痕", p))
     o.append("</svg>")
     return "".join(o), W, H
@@ -432,6 +433,10 @@ POEMS = [
          size=50, per=5, cr=1.72, seed=1947, fz="long", sfz="msz",
          lines=["秋风度河上", "大野入苍穹", "佳令随人至", "明月傍云生",
                 "故里鸿音绝", "妻儿信未通", "满宇频翘望", "凯歌奏边城"]),
+    dict(slug="nanjing", style="shan", title="七律", sub="人民解放军占领南京", year="一九四九年四月",
+         size=40, per=7, span=44, pad=64, seed=1949, fz="msz", sfz="zhi",
+         lines=["钟山风雨起苍黄", "百万雄师过大江", "虎踞龙盘今胜昔", "天翻地覆慨而慷",
+                "宜将剩勇追穷寇", "不可沽名学霸王", "天若有情天亦老", "人间正道是沧桑"]),
 ]
 
 
