@@ -199,6 +199,7 @@ def dou(p):
     """斗方：正方，乌丝栏界格，列齐，落款左列，白文印"""
     lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.10; colw = F * p.get("cr", 1.45)
     cols = p.get("pre") or pack(lines, p.get("per", 10))
+    cols = [[ch for ch in c] if isinstance(c, str) else list(c) for c in cols]
     per = max(len(c) for c in cols)
     mx, my = 108, 114
     W = int(mx * 2 + len(cols) * colw + F * 2.3)
@@ -437,6 +438,10 @@ POEMS = [
          size=40, per=7, span=44, pad=64, seed=1949, fz="msz", sfz="zhi",
          lines=["钟山风雨起苍黄", "百万雄师过大江", "虎踞龙盘今胜昔", "天翻地覆慨而慷",
                 "宜将剩勇追穷寇", "不可沽名学霸王", "天若有情天亦老", "人间正道是沧桑"]),
+    dict(slug="liuyazi", style="dou", title="七律", sub="和柳亚子先生", year="一九四九年四月廿九",
+         size=50, per=7, cr=1.5, seed=1949, fz="xw", sfz="long",
+         lines=["饮茶粤海未能忘", "索句渝州叶正黄", "三十一年还旧国", "落花时节读华章",
+                "牢骚太盛防肠断", "风物长宜放眼量", "莫道昆明池水浅", "观鱼胜过富春江"]),
 ]
 
 
