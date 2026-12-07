@@ -240,7 +240,7 @@ def heng(p):
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.4, 1.4) - i * 1.7, y0 + i * step + rnd.uniform(-1.4, 1.4),
                           F * rnd.uniform(0.975, 1.02), rot=rnd.uniform(-0.7, 0.7), op=rnd.uniform(0.9, 1.0), font=fz))
-    o.append(title_block(p, W - 58 - F * 0.78, top + F * 0.70, F * 0.66, font=sf))
+    o.append(title_block(p, W - 74 - F * 0.56, top + F * 0.42, F * 0.54, font=sf))
     sx, yy = 92, H - 132
     for k, ch in enumerate(p["year"]):
         o.append(char(ch, sx + k * F * 0.42, yy, F * 0.34, op=0.9))
@@ -402,6 +402,10 @@ POEMS = [
          pre=["山快马加鞭未下鞍惊回首离天三尺三",
               "山倒海翻江卷巨澜奔腾急万马战犹酣",
               "山刺破青天锷未残天欲堕赖以拄其间"]),
+    dict(slug="changzheng", style="heng", title="七律", sub="长征", year="一九三五年十月",
+         size=46, cr=1.95, seed=1935, fz="long", sfz="xw",
+         pre=["红军不怕远征难", "万水千山只等闲", "五岭逶迤腾细浪", "乌蒙磅礴走泥丸",
+              "金沙水拍云崖暖", "大渡桥横铁索寒", "更喜岷山千里雪", "三军过后尽开颜"]),
 ]
 
 
