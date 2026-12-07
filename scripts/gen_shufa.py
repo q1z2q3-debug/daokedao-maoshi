@@ -297,10 +297,11 @@ def ce(p):
     cols = pack(lines, per)
     mx, my = 112, 104
     W = int(mx * 2 + len(cols) * colw + F * 2.4)
-    H = int(my * 2 + per * step + F * 1.9)
+    H = int(my * 2 + per * step + F * 1.9) + 30
     rnd = random.Random(p["seed"] + 17)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         frame(W, H, "#F5F0E4", "单体")]
+         f'<rect width="{W}" height="{H}" fill="#F5F0E4"/>',
+         f'<rect x="46" y="44" width="{W-92}" height="{H-118}" fill="none" stroke="#D2C8B4" stroke-width="0.9"/>']
     xl = W - mx - F * 1.25 - (len(cols) - 1) * colw - F * 0.22
     xr = W - mx - F * 0.10
     for r in range(per + 1):
@@ -312,9 +313,9 @@ def ce(p):
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.2, 1.2), y0 + i * step + rnd.uniform(-1.2, 1.2),
                           F * rnd.uniform(0.98, 1.03), op=rnd.uniform(0.88, 1.0), font=fz))
-    o.append(f'<text x="{W-mx-F*1.25}" y="{my-F*0.30:.1f}" font-size="{F*0.44:.1f}" text-anchor="end" '
+    o.append(f'<text x="{W-mx-F*1.25}" y="{my-F*0.36:.1f}" font-size="{F*0.40:.1f}" text-anchor="end" '
              f'fill="{INK}" font-family="Songti SC,serif" opacity="0.92">{esc(p["title"]+"·"+p["sub"])}</text>')
-    o.append(sign_block(p, mx + F * 0.85, H - 56 - sign_tall(p, F), F, "zhu2", font=sf, sfont=sf))
+    o.append(sign_block(p, mx + F * 0.85, H - 96 - sign_tall(p, F), F, "zhu2", font=sf, sfont=sf))
     o.append(note(W, H, f"册页 · {len(cols)}行 · 乌丝横栏", p))
     o.append("</svg>")
     return "".join(o), W, H
@@ -362,6 +363,10 @@ POEMS = [
          size=46, per=7, seed=1930, fz="zhi", sfz="xw",
          lines=["宁化清流归化", "路隘林深苔滑", "今日向何方", "直指武夷山下",
                 "山下山下", "风展红旗如画"]),
+    dict(slug="guangchang", style="ce", title="减字木兰花", sub="广昌路上",
+         year="一九三零年二月", size=54, per=8, seed=1302, fz="long", sfz="msz",
+         lines=["漫天皆白", "雪里行军情更迫", "头上高山", "风卷红旗过大关",
+                "此行何去", "赣江风雪迷漫处", "命令昨颁", "十万工农下吉安"]),
 ]
 
 
