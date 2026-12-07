@@ -558,6 +558,10 @@ POEMS = [
     dict(slug="fendou", style="tiao", title="四言诗", sub="奋斗", year="一九一七至一九一八年",
          size=86, st=1.24, cw=1.92, seed=1917, fz="mao", sfz="xw",
          pre=["与天奋斗其乐无穷", "与地奋斗其乐无穷", "与人奋斗其乐无穷"]),
+    dict(slug="huanghelou", style="heng", title="菩萨蛮", sub="黄鹤楼", year="一九二七年春",
+         size=52, cr=1.9, seed=1927, fz="long", sfz="mao",
+         pre=["茫茫九派流中国", "沉沉一线穿南北", "烟雨莽苍苍", "龟蛇锁大江",
+              "黄鹤知何去", "剩有游人处", "把酒酹滔滔", "心潮逐浪高"]),
 ]
 
 
