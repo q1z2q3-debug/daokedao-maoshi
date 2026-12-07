@@ -142,8 +142,16 @@ def frame(W, H, paper, style):
     return "".join(o)
 
 
-def note(W, H, extra):
-    m1 = "字取马善政毛笔楷（OFL），摹毛体笔意；为摹写示意，非手迹影印。"
+NAME = {"msz": "马善政毛笔楷", "zhi": "志莽行书", "long": "龙藏行楷", "mao": "刘建毛草"}
+
+
+def note(W, H, extra, p=None):
+    if p:
+        f1 = NAME.get(p.get("fz", "msz"), "马善政毛笔楷")
+        f2 = NAME.get(p.get("sfz", "msz"), "马善政毛笔楷")
+        m1 = (f"正文{f1}、落款{f2}（SIL OFL）；摹毛体笔意，为摹写示意，非手迹影印。")
+    else:
+        m1 = "字取马善政毛笔楷（OFL），摹毛体笔意；为摹写示意，非手迹影印。"
     m2 = "润泽说 道可道之毛诗证境 · " + extra
     return (f'<text x="{W-58}" y="{H-44}" font-size="14.5" text-anchor="end" fill="{GREY}" '
             f'font-family="Songti SC,Noto Serif CJK SC,serif">{esc(m1)}</text>'
@@ -172,7 +180,7 @@ def tiao(p):
                           F * rnd.uniform(0.96, 1.05), op=rnd.uniform(0.87, 1.0), font=fz))
     o.append(title_block(p, W - 108, 92, F * 0.86, font=sf))
     o.append(sign_block(p, 92, H - 60 - sign_tall(p, F), F, font=sf, sfont=sf))
-    o.append(note(W, H, f"条幅 · {len(cols)}行 · 无界格 · 列头参差"))
+    o.append(note(W, H, f"条幅 · {len(cols)}行 · 无界格 · 列头参差", p))
     o.append("</svg>")
     return "".join(o), W, H
 
@@ -190,7 +198,8 @@ def dou(p):
          frame(W, H, PAPERS[1], "无")]
     for c in range(len(cols) + 1):
         x = W - mx + F * 0.55 - c * colw
-        o.append(f'<line x1="{x:.1f}" y1="{my-12}" x2="{x:.1f}" y2="{my+per*step:.1f}" stroke="#D8CFBC" stroke-width="0.8"/>')
+        rows = max(len(c) for c in cols)
+        o.append(f'<line x1="{x:.1f}" y1="{my-12}" x2="{x:.1f}" y2="{my+rows*step+16:.1f}" stroke="#D8CFBC" stroke-width="0.8"/>')
     o.append(f'<line x1="{mx-F*0.4:.1f}" y1="{my-12}" x2="{W-mx+F*0.55:.1f}" y2="{my-12}" stroke="#D8CFBC" stroke-width="0.8"/>')
     y0 = my + F * 0.92
     for c, seg in enumerate(cols):
@@ -200,7 +209,7 @@ def dou(p):
                           F * rnd.uniform(0.98, 1.02), op=rnd.uniform(0.9, 1.0), font=fz))
     o.append(title_block(p, W - mx + F * 0.10, my + F * 0.5, F * 0.94, font=sf))
     o.append(sign_block(p, mx + F * 0.2, H - 52 - sign_tall(p, F), F, "bai", font=sf, sfont=sf))
-    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印" + (" · 草书连省，辨字以上方正文为准" if p.get("fz") == "mao" else "")))
+    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印" + (" · 草书连省，辨字以上方正文为准" if p.get("fz", p) == "mao" else "")))
     o.append("</svg>")
     return "".join(o), W, H
 
@@ -228,7 +237,7 @@ def heng(p):
         o.append(char(ch, sx + k * F * 0.42, yy, F * 0.34, op=0.9))
     o.append(seal(sx, yy + 20, F * 0.58, ["毛", "诗", "证", "境"], "zhu", sf))
     o.append(seal(sx + F * 0.74, yy + 20, F * 0.46, ["润", "泽", "摹", "本"], "bai", sf))
-    o.append(note(W, H, f"手卷 · {len(cols)}行 · 行微右倾 · 朱白二印"))
+    o.append(note(W, H, f"手卷 · {len(cols)}行 · 行微右倾 · 朱白二印", p))
     o.append("</svg>")
     return "".join(o), W, H
 
@@ -275,7 +284,7 @@ def shan(p):
     o.append(f'<text x="{cx-74}" y="{cy-26}" font-size="{F*0.30:.1f}" fill="{INK}" '
              f'font-family="Songti SC,serif" opacity="0.9">{esc(p["sub"])}　{esc(p["year"])}</text>')
     o.append(seal(cx + 128, cy - 64, F * 0.54, ["毛", "诗", "证", "境"], "zhu", sf))
-    o.append(note(W, H, f"扇面 · {n}股 · 随半径落字 · 界格为折痕"))
+    o.append(note(W, H, f"扇面 · {n}股 · 随半径落字 · 界格为折痕", p))
     o.append("</svg>")
     return "".join(o), W, H
 
@@ -303,7 +312,7 @@ def ce(p):
     o.append(f'<text x="{W-mx-F*1.25}" y="{my-F*0.30:.1f}" font-size="{F*0.44:.1f}" text-anchor="end" '
              f'fill="{INK}" font-family="Songti SC,serif" opacity="0.92">{esc(p["title"]+"·"+p["sub"])}</text>')
     o.append(sign_block(p, mx + F * 0.85, H - 56 - sign_tall(p, F), F, "zhu2", font=sf, sfont=sf))
-    o.append(note(W, H, f"册页 · {len(cols)}行 · 乌丝横栏"))
+    o.append(note(W, H, f"册页 · {len(cols)}行 · 乌丝横栏", p))
     o.append("</svg>")
     return "".join(o), W, H
 
