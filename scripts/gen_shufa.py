@@ -18,6 +18,7 @@ FONTS = {
     "zhi":  "ZhiMangXing-Regular.ttf",  # 志莽行书 —— 行草，连带多
     "long": "LongCang-Regular.ttf",     # 龙藏 —— 行楷，瘦劲
     "mao":  "LiuJianMaoCao-Regular.ttf",# 刘建毛草 —— 草书，奔放
+    "xw":   "ZCOOLXiaoWei-Regular.ttf", # 站酷小薇 —— 刻本味，宜小字密行
 }
 _FOBJ = {}
 OUT = os.path.join(ROOT, "docs/shufa")
@@ -142,7 +143,7 @@ def frame(W, H, paper, style):
     return "".join(o)
 
 
-NAME = {"msz": "马善政毛笔楷", "zhi": "志莽行书", "long": "龙藏行楷", "mao": "刘建毛草"}
+NAME = {"msz": "马善政毛笔楷", "zhi": "志莽行书", "long": "龙藏行楷", "mao": "刘建毛草", "xw": "站酷小薇"}
 
 
 def note(W, H, extra, p=None):
@@ -300,9 +301,11 @@ def ce(p):
     rnd = random.Random(p["seed"] + 17)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          frame(W, H, "#F5F0E4", "单体")]
+    xl = W - mx - F * 1.25 - (len(cols) - 1) * colw - F * 0.22
+    xr = W - mx - F * 0.10
     for r in range(per + 1):
         y = my + r * step
-        o.append(f'<line x1="{mx-14}" y1="{y:.1f}" x2="{W-mx+F*2.0:.1f}" y2="{y:.1f}" stroke="#DED5C2" stroke-width="0.7"/>')
+        o.append(f'<line x1="{xl:.1f}" y1="{y:.1f}" x2="{xr:.1f}" y2="{y:.1f}" stroke="#DED5C2" stroke-width="0.7"/>')
     y0 = my + F * 0.92
     for c, seg in enumerate(cols):
         x = W - mx - F * 1.25 - c * colw
@@ -339,6 +342,10 @@ POEMS = [
                 "知误会前番书语", "过眼滔滔云共雾", "算人间知己吾和汝", "人有病天知否",
                 "今朝霜重东门路", "照横塘半天残月", "凄清如许", "汽笛一声肠已断", "从此天涯孤旅",
                 "凭割断愁丝恨缕", "要似昆仑崩绝壁", "又恰像台风扫寰宇", "重比翼和云翥"]),
+    dict(slug="qiushou", style="ce", title="西江月", sub="秋收起义", year="一九二七年九月",
+         size=52, per=9, seed=1927, fz="xw", sfz="zhi",
+         lines=["军叫工农革命", "旗号镰刀斧头", "修铜一带不停留", "便要平浏直进",
+                "地主重重压迫", "农民个个同仇", "秋收时节暮云愁", "霹雳一声暴动"]),
 ]
 
 
