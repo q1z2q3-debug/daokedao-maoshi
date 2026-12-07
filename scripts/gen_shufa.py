@@ -247,7 +247,7 @@ def shan(p):
     """扇面：上弧展开，字沿半径由外向内心落，随列旋转"""
     cols = pack(p["lines"], p.get("per", 7))
     n = len(cols); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz")
-    R, rin, span = 566.0, 208.0, 62.0
+    R, rin, span = 566.0, 208.0, p.get("span", 54.0)
     W, H = 1250, 812
     cx, cy = W / 2.0, H - 84
     rnd = random.Random(p["seed"] + 13)
@@ -259,14 +259,14 @@ def shan(p):
         po.append(f"{cx + R*math.sin(a):.1f} {cy - R*math.cos(a):.1f}")
         pi.append(f"{cx + rin*math.sin(a):.1f} {cy - rin*math.cos(a):.1f}")
     d = 'M ' + ' L '.join(pi) + ' L ' + ' L '.join(po[::-1]) + ' Z'
-    o.append(f'<path d="{d}" fill="#FBF7EE" stroke="#D3C8B2" stroke-width="1.2"/>')
-    for k in range(1, 12):
-        a = math.radians(-span + 2 * span * k / 12)
+    o.append(f'<path d="{d}" fill="#FFFDF6" stroke="#B9AC93" stroke-width="1.6"/>')
+    for k in range(1, n + 1):
+        a = math.radians(-span + 2 * span * k / (n + 1))
         o.append(f'<line x1="{cx + rin*math.sin(a):.1f}" y1="{cy - rin*math.cos(a):.1f}" '
                  f'x2="{cx + (R-8)*math.sin(a):.1f}" y2="{cy - (R-8)*math.cos(a):.1f}" '
                  f'stroke="#E4DBC9" stroke-width="0.6"/>')
     maxlen = max(len(c) for c in cols)
-    start = R - 30
+    start = R - 48
     stepr = min(F * 1.07, (start - (rin + 20)) / max(1, maxlen - 1))
     gap = 2 * span / (n + 1)
     for c, seg in enumerate(cols):
@@ -277,14 +277,14 @@ def shan(p):
             r = start - i * stepr
             if r < rin + 12:
                 break
-            o.append(char(ch, cx + ux * r + rnd.uniform(-1.6, 1.6), cy + uy * r + rnd.uniform(-1.6, 1.6),
+            o.append(char(ch, cx + ux * r - F * 0.5 + rnd.uniform(-1.6, 1.6), cy + uy * r + F * 0.5 + rnd.uniform(-1.6, 1.6),
                           F * rnd.uniform(0.97, 1.03), rot=a_deg, op=rnd.uniform(0.9, 1.0), font=fz))
-    # 题与款落在扇心
-    for i, ch in enumerate(p["title"]):
-        o.append(char(ch, cx - 166, cy - 44 + i * F * 0.44, F * 0.42, op=0.9, font=sf))
-    o.append(f'<text x="{cx-74}" y="{cy-26}" font-size="{F*0.30:.1f}" fill="{INK}" '
-             f'font-family="Songti SC,serif" opacity="0.9">{esc(p["sub"])}　{esc(p["year"])}</text>')
-    o.append(seal(cx + 128, cy - 64, F * 0.54, ["毛", "诗", "证", "境"], "zhu", sf))
+    # 题与款移出扇心：扇面环带内不落题，题款横排于扇外下方，朱印在最右
+    o.append(f'<text x="72" y="{H-40}" font-size="19" fill="{INK}" '
+             f'font-family="Songti SC,serif" letter-spacing="3">{esc(p["title"])}·{esc(p["sub"])}</text>')
+    o.append(f'<text x="232" y="{H-40}" font-size="15" fill="{GREY}" '
+             f'font-family="Songti SC,serif" letter-spacing="2">{esc(p["year"])}</text>')
+    o.append(seal(360, H - 62, 24, ["毛", "诗", "证", "境"], "zhu", sf))
     o.append(note(W, H, f"扇面 · {n}股 · 随半径落字 · 界格为折痕", p))
     o.append("</svg>")
     return "".join(o), W, H
@@ -358,6 +358,10 @@ POEMS = [
          size=54, per=7, cr=1.72, seed=1029, fz="msz", sfz="zhi",
          lines=["人生易老天难老", "岁岁重阳", "今又重阳", "战地黄花分外香",
                 "一年一度秋风劲", "不似春光", "胜似春光", "寥廓江天万里霜"]),
+    dict(slug="yuandan", style="shan", title="如梦令", sub="元旦", year="一九三零年一月",
+         size=46, per=7, seed=1930, fz="zhi", sfz="xw",
+         lines=["宁化清流归化", "路隘林深苔滑", "今日向何方", "直指武夷山下",
+                "山下山下", "风展红旗如画"]),
 ]
 
 
