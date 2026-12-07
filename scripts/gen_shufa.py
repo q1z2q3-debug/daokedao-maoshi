@@ -469,6 +469,10 @@ POEMS = [
     dict(slug="nvminbing", style="shan", title="七绝", sub="为女民兵题照", year="一九六一年二月",
          size=47, per=7, span=33, pad=74, seed=1961, fz="zhi", sfz="xw",
          lines=["飒爽英姿五尺枪", "曙光初照演兵场", "中华儿女多奇志", "不爱红装爱武装"]),
+    dict(slug="dayouren", style="ce", title="七律", sub="答友人", year="一九六一年",
+         size=32, per=7, seed=1961, fz="zhi", sfz="xw",
+         lines=["九嶷山上白云飞", "帝子乘风下翠微", "斑竹一枝千滴泪", "红霞万朵百重衣",
+                "洞庭波涌连天雪", "长岛人歌动地诗", "我欲因之梦寥廓", "芙蓉国里尽朝晖"]),
 ]
 
 
