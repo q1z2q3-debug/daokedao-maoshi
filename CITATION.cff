@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "润泽说 道可道之毛诗证境"
+message: "If you cite this work, please use the metadata below."
+type: book
+authors:
+  - family-names: Qiao
+    given-names: Runze
+    alias: 润泽
+version: 0.1.0
+date-released: 2026-12-07
+license: CC-BY-NC-SA-4.0
