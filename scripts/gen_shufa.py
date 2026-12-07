@@ -328,7 +328,7 @@ def shan(p):
 
 def ce(p):
     """册页：小字密行，乌丝横栏，题在右上，落款左下，朱文印"""
-    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.0; colw = F * p.get("cw", 1.16)
+    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * p.get("st", 1.0); colw = F * p.get("cw", 1.16)
     per = p.get("per", 9)
     cols = p.get("pre") or pack(lines, per)
     per = max(len(c) for c in cols)
@@ -509,6 +509,12 @@ POEMS = [
          pre=["三上北高峰杭州一望空", "飞凤亭边树桃花岭上风", "热来寻扇子冷去对美人", "一片飘飘下欢迎有晚鹰",
               "五云山上五云飞远接群峰", "近拂衣若问杭州何处好", "此中听得野莺啼",
               "千里波涛滚滚来雪花飞", "向钓鱼台人山纷赞阵容", "阔铁马从容杀敌回"]),
+    dict(slug="songwenshen", style="ce", title="七律二首", sub="送瘟神", year="一九五八年七月",
+         size=34, cw=1.5, st=1.52, seed=1958, fz="xw", sfz="mao",
+         pre=["绿水青山枉自多", "华佗无奈小虫何", "千村薜荔人遗矢", "万户萧疏鬼唱歌",
+              "坐地日行八万里", "巡天遥看一千河", "牛郎欲问瘟神事", "一样悲欢逐逝波",
+              "春风杨柳万千条", "六亿神州尽舜尧", "红雨随心翻作浪", "青山着意化为桥",
+              "天连五岭银锄落", "地动三河铁臂摇", "借问瘟君欲何往", "纸船明烛照天烧"]),
 ]
 
 
