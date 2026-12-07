@@ -188,7 +188,7 @@ def tiao(p):
 
 def dou(p):
     """斗方：正方，乌丝栏界格，列齐，落款左列，白文印"""
-    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.10; colw = F * 1.32
+    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.10; colw = F * p.get("cr", 1.45)
     per = p.get("per", 10)
     cols = pack(lines, per)
     mx, my = 108, 114
@@ -197,20 +197,20 @@ def dou(p):
     rnd = random.Random(p["seed"] + 7)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          frame(W, H, PAPERS[1], "无")]
+    rows = max(len(c) for c in cols)
     for c in range(len(cols) + 1):
-        x = W - mx + F * 0.55 - c * colw
-        rows = max(len(c) for c in cols)
-        o.append(f'<line x1="{x:.1f}" y1="{my-12}" x2="{x:.1f}" y2="{my+rows*step+16:.1f}" stroke="#D8CFBC" stroke-width="0.8"/>')
+        x = W - mx - c * colw
+        o.append(f'<line x1="{x:.1f}" y1="{my-12}" x2="{x:.1f}" y2="{my+rows*step+16:.1f}" stroke="#D8CFBC" stroke-width="0.6"/>')
     o.append(f'<line x1="{mx-F*0.4:.1f}" y1="{my-12}" x2="{W-mx+F*0.55:.1f}" y2="{my-12}" stroke="#D8CFBC" stroke-width="0.8"/>')
     y0 = my + F * 0.92
     for c, seg in enumerate(cols):
-        x = W - mx - F * 0.85 - c * colw
+        x = W - mx - (c + 1) * colw + (colw - F) / 2
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.6, 1.6), y0 + i * step + rnd.uniform(-1.6, 1.6),
                           F * rnd.uniform(0.98, 1.02), op=rnd.uniform(0.9, 1.0), font=fz))
     o.append(title_block(p, W - mx + F * 0.10, my + F * 0.5, F * 0.94, font=sf))
     o.append(sign_block(p, mx + F * 0.2, H - 52 - sign_tall(p, F), F, "bai", font=sf, sfont=sf))
-    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印" + (" · 草书连省，辨字以上方正文为准" if p.get("fz", p) == "mao" else "")))
+    o.append(note(W, H, f"斗方 · {len(cols)}行 · 乌丝栏 · 白文印" + (" · 草书连省，辨字以上方正文为准" if p.get("fz") == "mao" else ""), p))
     o.append("</svg>")
     return "".join(o), W, H
 
@@ -350,6 +350,10 @@ POEMS = [
          size=72, per=13, seed=1928, fz="zhi", sfz="xw",
          lines=["山下旌旗在望", "山头鼓角相闻", "敌军围困万千重", "我自岿然不动",
                 "早已森严壁垒", "更加众志成城", "黄洋界上炮声隆", "报道敌军宵遁"]),
+    dict(slug="jiangguo", style="dou", title="清平乐", sub="蒋桂战争", year="一九二九年秋",
+         size=60, per=8, seed=1929, fz="long", sfz="mao",
+         lines=["风云突变", "军阀重开战", "洒向人间都是怨", "一枕黄粱再现",
+                "红旗跃过汀江", "直下龙岩上杭", "收拾金瓯一片", "分田分地真忙"]),
 ]
 
 
