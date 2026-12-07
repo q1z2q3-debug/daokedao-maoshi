@@ -300,28 +300,30 @@ def shan(p):
 
 def ce(p):
     """册页：小字密行，乌丝横栏，题在右上，落款左下，朱文印"""
-    lines = p["lines"]; F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.0; colw = F * 1.16
+    lines = p.get("lines", []); F = p["size"]; fz = p.get("fz", "msz"); sf = p.get("sfz", "msz"); step = F * 1.0; colw = F * p.get("cw", 1.16)
     per = p.get("per", 9)
-    cols = pack(lines, per)
+    cols = p.get("pre") or pack(lines, per)
+    per = max(len(c) for c in cols)
     mx, my = 112, 104
-    W = int(mx * 2 + len(cols) * colw + F * 2.4)
+    W = int(mx * 2 + len(cols) * colw + F * 2.0)
     H = int(my * 2 + per * step + F * 1.9) + 30
     rnd = random.Random(p["seed"] + 17)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          f'<rect width="{W}" height="{H}" fill="#F5F0E4"/>',
          f'<rect x="46" y="44" width="{W-92}" height="{H-118}" fill="none" stroke="#D2C8B4" stroke-width="0.9"/>']
-    xl = W - mx - F * 1.25 - (len(cols) - 1) * colw - F * 0.22
-    xr = W - mx - F * 0.10
+    x1 = mx + F * 0.95
+    xr = mx + F * 2.0 + (len(cols) - 1) * colw + F * 0.45
+    xl = x1
     for r in range(per + 1):
         y = my + r * step
         o.append(f'<line x1="{xl:.1f}" y1="{y:.1f}" x2="{xr:.1f}" y2="{y:.1f}" stroke="#DED5C2" stroke-width="0.7"/>')
     y0 = my + F * 0.92
     for c, seg in enumerate(cols):
-        x = W - mx - F * 1.25 - c * colw
+        x = mx + F * 2.0 + (len(cols) - 1 - c) * colw
         for i, ch in enumerate(seg):
             o.append(char(ch, x + rnd.uniform(-1.2, 1.2), y0 + i * step + rnd.uniform(-1.2, 1.2),
                           F * rnd.uniform(0.98, 1.03), op=rnd.uniform(0.88, 1.0), font=fz))
-    o.append(f'<text x="{W-mx-F*1.25}" y="{my-F*0.36:.1f}" font-size="{F*0.40:.1f}" text-anchor="end" '
+    o.append(f'<text x="{xr}" y="{my-F*0.36:.1f}" font-size="{F*0.40:.1f}" text-anchor="end" '
              f'fill="{INK}" font-family="Songti SC,serif" opacity="0.92">{esc(p["title"]+"·"+p["sub"])}</text>')
     o.append(sign_block(p, mx + F * 0.85, H - 96 - sign_tall(p, F), F, "zhu2", font=sf, sfont=sf))
     o.append(note(W, H, f"册页 · {len(cols)}行 · 乌丝横栏", p))
@@ -391,6 +393,10 @@ POEMS = [
          size=30, span=60.0, seed=1933, fz="msz", sfz="long",
          pre=["赤橙黄绿青蓝紫", "谁持彩练当空舞", "雨后复斜阳", "关山阵阵苍",
               "当年鏖战急", "弹洞前村壁", "装点此关山", "今朝更好看"]),
+    dict(slug="huichang", style="ce", title="清平乐", sub="会昌", year="一九三四年夏",
+         size=48, cw=1.30, seed=1934, fz="zhi", sfz="mao",
+         pre=["东方欲晓", "莫道君行早", "踏遍青山人未老", "风景这边独好",
+              "会昌城外高峰", "颠连直接东溟", "战士指看南粤", "更加郁郁葱葱"]),
 ]
 
 
